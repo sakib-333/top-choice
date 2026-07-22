@@ -1,22 +1,75 @@
 import { createBrowserRouter } from "react-router-dom";
 
+/*──1. Layouts──────────────────────────────────*/
+import PublicLayout from "@/layouts/PublicLayout";
+import AuthLayout from "@/layouts/AuthLayout";
+import AdminLayout from "@/layouts/AdminLayout";
+
+/*──2. Public Pages─────────────────────────────*/
 import HomePage from "@/modules/home/pages/HomePage";
 import AboutPage from "@/modules/about/pages/AboutPage";
 import ContactPage from "@/modules/contact/pages/ContactPage";
 
+/*──3. Authentication Pages─────────────────────*/
+import SignInPage from "@/modules/auth/pages/SignInPage";
+import SignUpPage from "@/modules/auth/pages/SignUpPage";
+
+
+/*──4. Route Constants──────────────────────────*/
 import { ROUTES } from "@/config/routes";
 
 export const router = createBrowserRouter([
+    /*──1. Public Routes────────────────────────*/
     {
-        path: ROUTES.HOME,
-        element: <HomePage />,
+        element: <PublicLayout />,
+        children: [
+            {
+                path: ROUTES.HOME,
+                element: <HomePage />,
+            },
+            {
+                path: ROUTES.ABOUT,
+                element: <AboutPage />,
+            },
+            {
+                path: ROUTES.CONTACT,
+                element: <ContactPage />,
+            },
+        ],
     },
+
+    /*──2. Authentication Routes────────────────*/
     {
-        path: ROUTES.ABOUT,
-        element: <AboutPage />,
+        element: <AuthLayout />,
+        children: [
+            {
+                path: ROUTES.SIGN_IN,
+                element: <SignInPage />,
+            },
+            {
+                path: ROUTES.SIGN_UP,
+                element: <SignUpPage />,
+            },
+        ],
     },
+
+    /*──3. Admin Routes─────────────────────────*/
     {
-        path: ROUTES.CONTACT,
-        element: <ContactPage />,
+        path: ROUTES.ADMIN,
+        element: <AdminLayout />,
+        children: [
+            {
+                index: true,
+                element: <h1>Admin Dashboard</h1>,
+            },
+            {
+                path: ROUTES.ADMIN_PRODUCTS,
+                element: <h1>Admin Products</h1>,
+            },
+            {
+                path: ROUTES.ADMIN_USERS,
+                element: <h1>Admin Users</h1>,
+            },
+        ],
     },
 ]);
