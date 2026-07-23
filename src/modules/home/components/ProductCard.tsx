@@ -31,7 +31,7 @@ export function ProductCard({ product }: Props) {
             {/*──2. Product Information────────────────────────────*/}
             <CardContent className="space-y-2 p-2.5 pt-0">
                 <Badge
-                    variant="secondary"
+                    variant="default"
                     className="w-fit text-xs"
                 >
                     {product.category}
