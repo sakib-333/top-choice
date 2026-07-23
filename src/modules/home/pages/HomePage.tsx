@@ -1,16 +1,17 @@
-import { Link } from "react-router-dom";
-import { ROUTES } from "@/config/routes";
+import { ProductCard } from "../components/ProductCard";
+import { products } from "../data/products";
 
 const HomePage = () => {
     return (
         <div>
-            <h1>Home</h1>
-
-            <Link to={ROUTES.ABOUT}>About</Link>
-
-            <br />
-
-            <Link to={ROUTES.CONTACT}>Contact</Link>
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                {products.map((product) => (
+                    <ProductCard
+                        key={product.id}
+                        product={product}
+                    />
+                ))}
+            </div>
         </div>
     );
 };
