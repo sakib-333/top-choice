@@ -9,7 +9,7 @@ type Product = {
     name: string;
     price: number;
     category: string;
-    image?: string;
+    thumbnail?: string;
 };
 
 type Props = {
@@ -22,7 +22,7 @@ export function ProductCard({ product }: Props) {
             {/*──1. Product Image──────────────────────────────────*/}
             <Link to={`/products/${product.id}`}>
                 <img
-                    src={product.image}
+                    src={product.thumbnail}
                     alt={product.name}
                     className="aspect-4/3 w-full object-cover"
                 />

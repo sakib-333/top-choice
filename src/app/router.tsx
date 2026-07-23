@@ -17,6 +17,7 @@ import SignUpPage from "@/modules/auth/pages/SignUpPage";
 
 /*──4. Route Constants──────────────────────────*/
 import { ROUTES } from "@/config/routes";
+import ProductDetailsPage from "@/modules/products/pages/ProductDetailsPage";
 
 export const router = createBrowserRouter([
     /*──1. Public Routes────────────────────────*/
@@ -35,6 +36,10 @@ export const router = createBrowserRouter([
                 path: ROUTES.CONTACT,
                 element: <ContactPage />,
             },
+            {
+                path: ROUTES.PRODUCT_DETAILS,
+                element: <ProductDetailsPage />,
+            }
         ],
     },
 

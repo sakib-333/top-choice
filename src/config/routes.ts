@@ -3,6 +3,7 @@ export const ROUTES = {
     HOME: "/",
     ABOUT: "/about",
     CONTACT: "/contact",
+    PRODUCT_DETAILS: '/products/:productId',
 
     /*──2. Authentication────────────────────────*/
     SIGN_IN: "/signin",
