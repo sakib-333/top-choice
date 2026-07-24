@@ -6,9 +6,9 @@ export const product = {
     price: 499,
     categoryId: 'cat_electronics',
     images: [
-        'https://placehold.co/800x600',
-        'https://placehold.co/800x600',
-        'https://placehold.co/800x600',
+        'https://i.postimg.cc/pTgjRNGm/One-Plus-1.jpg',
+        'https://i.postimg.cc/rmpdkZyB/sony-camera-1.jpg',
+        'https://i.postimg.cc/d0Vr9jZV/air-phone-1.jpg',
     ],
     stock: 24,
     status: 'active',

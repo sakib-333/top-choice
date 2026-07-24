@@ -6,7 +6,7 @@ const PublicLayout = () => {
         <>
             <PublicNavbar />
 
-            <main className="mx-auto max-w-7xl px-4 pt-6">
+            <main className="min-h-screen mx-auto max-w-7xl px-4 pt-6">
                 <Outlet />
             </main>
             

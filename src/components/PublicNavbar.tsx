@@ -42,7 +42,9 @@ export function PublicNavbar() {
                         to="/"
                         className="shrink-0 text-xl font-bold tracking-tight"
                     >
-                        TopChoice
+                        {/* TopChoice */}
+                        <span className="text-red-500">Top</span>
+                        <span className="text-primary">Choice</span>
                     </NavLink>
 
                     {/* Desktop Search */}
