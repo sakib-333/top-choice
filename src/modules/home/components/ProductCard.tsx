@@ -8,8 +8,8 @@ type Product = {
     id: string;
     name: string;
     price: number;
-    category: string;
-    thumbnail?: string;
+    categoryId: string;
+    images: string[];
 };
 
 type Props = {
@@ -22,7 +22,7 @@ export function ProductCard({ product }: Props) {
             {/*──1. Product Image──────────────────────────────────*/}
             <Link to={`/products/${product.id}`}>
                 <img
-                    src={product.thumbnail}
+                    src={product.images[0]}
                     alt={product.name}
                     className="aspect-4/3 w-full object-cover"
                 />
@@ -34,7 +34,7 @@ export function ProductCard({ product }: Props) {
                     variant="default"
                     className="w-fit text-xs"
                 >
-                    {product.category}
+                    {product.categoryId}
                 </Badge>
 
                 <Link to={`/products/${product.id}`}>
