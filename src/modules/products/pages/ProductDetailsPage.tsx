@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { product } from '@/modules/home/data/product';
 
 import AppBreadcrumb from '../components/AppBreadcrumb';
+import BuyNowModal from '../components/BuyNowModal';
 import { formatTime } from '../utils/formatTime';
 
 import { Badge } from '@/components/ui/badge';
@@ -18,6 +19,7 @@ import { Separator } from '@/components/ui/separator';
 const ProductDetailsPage = () => {
   const [selectedImage, setSelectedImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
+  const [isBuyNowOpen, setIsBuyNowOpen] = useState(false);
 
 
   /*──1. Quantity Handler────────────────────────────────────*/
@@ -160,7 +162,7 @@ const ProductDetailsPage = () => {
 
                 {/*── Product Actions────────────────────────*/}
                 <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                  <Button className="h-11">
+                  <Button className="h-11" onClick={() => setIsBuyNowOpen(true)}>
                     Buy Now
                   </Button>
 
@@ -273,6 +275,14 @@ const ProductDetailsPage = () => {
         </Card>
 
       </div>
+
+      {/*──5. Buy Now Modal───────────────────────────────*/}
+      <BuyNowModal
+        isOpen={isBuyNowOpen}
+        onClose={() => setIsBuyNowOpen(false)}
+        product={product}
+        quantity={quantity}
+      />
     </div>
   );
 };
