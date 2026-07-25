@@ -6,9 +6,11 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Spinner } from '@/components/ui/spinner';
 
 import type { SignUpFormValues } from '../types/auth.types';
 import useSignUp from '../hooks/useSignup';
+import { useImageUpload } from '@/hooks/useImageUpload';
 import { Link } from 'react-router-dom';
 
 import { Camera } from 'lucide-react';
@@ -42,20 +44,29 @@ const SignUpPage = () => {
 
   /*──3. Custom Hook───────────────────────────────*/
   const { handleSignUp, isLoading } = useSignUp();
+  const { handleUploadImage, loading: isUploadingImage } = useImageUpload();
 
   const password = watch('password');
 
   /*──4. Avatar Change─────────────────────────────*/
-  const handleAvatarChange = (
+  const handleAvatarChange = async (
     event: React.ChangeEvent<HTMLInputElement>,
   ) => {
     const file = event.target.files?.[0] ?? null;
 
     if (!file) return;
 
-    setValue('avatar', file);
-
     setAvatarPreview(URL.createObjectURL(file));
+
+    const imageUrl = await handleUploadImage(file);
+
+    if (imageUrl) {
+      setValue('avatar', imageUrl);
+      setAvatarPreview(imageUrl);
+    } else {
+      setValue('avatar', null);
+      setAvatarPreview('');
+    }
   };
 
   return (
@@ -84,6 +95,7 @@ const SignUpPage = () => {
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 className="group rounded-full focus:outline-none"
+                disabled={isUploadingImage}
               >
                 <Avatar className="relative h-28 w-28 cursor-pointer border-2 border-dashed border-border transition-all duration-200 group-hover:border-primary">
                   {avatarPreview ? (
@@ -96,6 +108,13 @@ const SignUpPage = () => {
                     <AvatarFallback className="bg-muted">
                       <Camera className="h-8 w-8 text-muted-foreground" />
                     </AvatarFallback>
+                  )}
+
+                  {/* Loading Overlay */}
+                  {isUploadingImage && (
+                    <div className="absolute inset-0 flex items-center justify-center bg-black/50 rounded-full">
+                      <Spinner className="h-8 w-8 text-white" />
+                    </div>
                   )}
 
                   {/* Camera Badge */}
@@ -111,6 +130,7 @@ const SignUpPage = () => {
                 accept=".jpg,.jpeg,.png"
                 className="hidden"
                 onChange={handleAvatarChange}
+                disabled={isUploadingImage}
               />
 
               <p className="text-center text-xs text-muted-foreground">
@@ -240,9 +260,9 @@ const SignUpPage = () => {
             <Button
               className="w-full"
               type="submit"
-              disabled={isLoading}
+              disabled={isLoading || isUploadingImage}
             >
-              {isLoading ? 'Creating Account...' : 'Create Account'}
+              {isLoading ? 'Creating Account...' : isUploadingImage ? 'Uploading Image...' : 'Create Account'}
             </Button>
           </form>
 

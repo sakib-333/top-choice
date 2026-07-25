@@ -4,7 +4,7 @@ export interface SignInFormValues {
 }
 
 export interface SignUpFormValues {
-    avatar?: File | null;
+    avatar?: File | string | null;
     firstName: string;
     lastName: string;
     email: string;
