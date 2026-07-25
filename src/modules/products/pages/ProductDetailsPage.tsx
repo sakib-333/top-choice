@@ -56,7 +56,7 @@ const ProductDetailsPage = () => {
                   <img
                     src={product.images[selectedImage]}
                     alt={product.name}
-                    className="aspect-4/3 w-full object-cover"
+                    className="aspect-4/3 w-full object-fit"
                   />
                 </div>
 
