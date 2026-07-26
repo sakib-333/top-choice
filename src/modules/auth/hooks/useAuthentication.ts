@@ -1,61 +1,70 @@
 import { useState } from "react";
+import { FirebaseError } from "firebase/app";
+import { useNavigate } from "react-router-dom";
+
 import type { SignInFormValues, SignUpFormValues } from "../types/auth.types";
+import {
+    handleSignInWithEmailAndPassword,
+    handleSignInWithGoogle as signInWithGoogle,
+    handleSignUpWithEmailAndPassword,
+} from "../services/auth.service";
+
+const getAuthErrorMessage = (error: unknown) => {
+    if (error instanceof FirebaseError) {
+        return error.message;
+    }
+
+    return "Something went wrong. Please try again.";
+};
 
 const useAuthentication = () => {
-    /*──1. States────────────────────────────────────*/
     const [isLoading, setIsLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+    const navigate = useNavigate();
 
-    /*──2. Sign In───────────────────────────────────*/
     const handleSignIn = async (data: SignInFormValues) => {
         try {
             setIsLoading(true);
+            setError(null);
 
-            console.log('Sign In:', data);
-
-            /**
-             * TODO:
-             * Replace this section with Firebase Authentication.
-             */
-
-            await new Promise((resolve) => setTimeout(resolve, 1000));
+            await handleSignInWithEmailAndPassword(data.email, data.password);
+            navigate("/");
+        } catch (error) {
+            const message = getAuthErrorMessage(error);
+            setError(message);
+            console.error("Sign in failed:", error);
         } finally {
             setIsLoading(false);
         }
     };
 
-    /*──3. Sign Up───────────────────────────────────*/
     const handleSignUp = async (data: SignUpFormValues) => {
         try {
             setIsLoading(true);
+            setError(null);
 
-            console.log(data);
-
-            /**
-             * TODO:
-             * Firebase Authentication
-             * Firebase Storage (Avatar Upload)
-             * Save user profile
-             */
-
-            await new Promise((resolve) => setTimeout(resolve, 1000));
+            await handleSignUpWithEmailAndPassword(data.email, data.password);
+            navigate("/");
+        } catch (error) {
+            const message = getAuthErrorMessage(error);
+            setError(message);
+            console.error("Sign up failed:", error);
         } finally {
             setIsLoading(false);
         }
     };
 
-    /*──4. Google Sign In────────────────────────────*/
     const handleSignInWithGoogle = async () => {
         try {
             setIsLoading(true);
+            setError(null);
 
-            console.log('Google Sign In');
-
-            /**
-             * TODO:
-             * Replace this section with Firebase Google Authentication.
-             */
-
-            await new Promise((resolve) => setTimeout(resolve, 1000));
+            await signInWithGoogle();
+            navigate("/");
+        } catch (error) {
+            const message = getAuthErrorMessage(error);
+            setError(message);
+            console.error("Google sign in failed:", error);
         } finally {
             setIsLoading(false);
         }
@@ -63,6 +72,7 @@ const useAuthentication = () => {
 
     return {
         isLoading,
+        error,
         handleSignIn,
         handleSignUp,
         handleSignInWithGoogle,

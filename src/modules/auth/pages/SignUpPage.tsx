@@ -43,7 +43,7 @@ const SignUpPage = () => {
   });
 
   /*──3. Custom Hook───────────────────────────────*/
-  const { handleSignUp, isLoading } = useAuthentication();
+  const { error, handleSignUp, isLoading } = useAuthentication();
   const { handleUploadImage, loading: isUploadingImage } = useImageUpload();
 
   const password = watch('password');
@@ -264,6 +264,12 @@ const SignUpPage = () => {
             >
               {isLoading ? 'Creating Account...' : isUploadingImage ? 'Uploading Image...' : 'Create Account'}
             </Button>
+
+            {error && (
+              <p className="text-sm text-destructive">
+                {error}
+              </p>
+            )}
           </form>
 
           {/*──3. Divider─────────────────────────────*/}

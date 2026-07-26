@@ -24,7 +24,7 @@ const SignInPage = () => {
   });
 
   /*──2. Custom Hook───────────────────────────────*/
-  const { handleSignIn, isLoading } = useAuthentication();
+  const { error, handleSignIn, isLoading } = useAuthentication();
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-muted/40 px-4">
@@ -98,6 +98,12 @@ const SignInPage = () => {
             >
               {isLoading ? 'Signing In...' : 'Sign In'}
             </Button>
+
+            {error && (
+              <p className="text-sm text-destructive">
+                {error}
+              </p>
+            )}
           </form>
 
           {/*──3. Divider─────────────────────────────*/}

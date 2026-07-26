@@ -1,8 +1,8 @@
 import { Button } from "@/components/ui/button"
-import useSignIn from "../hooks/useSignin";
+import useAuthentication from "../hooks/useAuthentication";
 
 const SigninWithGoogle = () => {
-    const { handleSignInWithGoogle, isLoading } = useSignIn();
+    const { handleSignInWithGoogle, isLoading } = useAuthentication();
 
     return (
         <Button
