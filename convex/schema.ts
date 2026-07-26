@@ -10,9 +10,9 @@ export default defineSchema({
         firstName: v.string(),
         lastName: v.string(),
         email: v.string(),
-        phone: v.string(),
-        userType: v.union(v.literal("general"), v.literal("admin")),
-        avatar: v.optional(v.string()),
+        phone: v.optional(v.string()),
+        userType: v.optional(v.union(v.literal("general"), v.literal("admin"))),
+        avatar: v.string(),
         createdAt: v.float64(),
         updatedAt: v.float64(),
     })
