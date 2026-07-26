@@ -5,10 +5,10 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
-import useSignIn from '../hooks/useSignin';
 import type { SignInFormValues } from '../types/auth.types';
 import { Link } from 'react-router-dom';
 import SigninWithGoogle from '../components/SigninWithGoogle';
+import useAuthentication from '../hooks/useAuthentication';
 
 const SignInPage = () => {
   /*──1. React Hook Form───────────────────────────*/
@@ -24,7 +24,7 @@ const SignInPage = () => {
   });
 
   /*──2. Custom Hook───────────────────────────────*/
-  const { handleSignIn, isLoading } = useSignIn();
+  const { handleSignIn, isLoading } = useAuthentication();
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-muted/40 px-4">

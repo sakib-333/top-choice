@@ -9,12 +9,12 @@ import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 
 import type { SignUpFormValues } from '../types/auth.types';
-import useSignUp from '../hooks/useSignup';
 import { useImageUpload } from '@/hooks/useImageUpload';
 import { Link } from 'react-router-dom';
 
 import { Camera } from 'lucide-react';
 import SigninWithGoogle from '../components/SigninWithGoogle';
+import useAuthentication from '../hooks/useAuthentication';
 
 const SignUpPage = () => {
   /*──1. States────────────────────────────────────*/
@@ -43,7 +43,7 @@ const SignUpPage = () => {
   });
 
   /*──3. Custom Hook───────────────────────────────*/
-  const { handleSignUp, isLoading } = useSignUp();
+  const { handleSignUp, isLoading } = useAuthentication();
   const { handleUploadImage, loading: isUploadingImage } = useImageUpload();
 
   const password = watch('password');

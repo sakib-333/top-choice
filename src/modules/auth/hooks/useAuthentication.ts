@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import type { SignInFormValues } from '../types/auth.types';
+import { useState } from "react";
+import type { SignInFormValues, SignUpFormValues } from "../types/auth.types";
 
-const useSignIn = () => {
+const useAuthentication = () => {
     /*──1. States────────────────────────────────────*/
     const [isLoading, setIsLoading] = useState(false);
 
@@ -23,7 +23,27 @@ const useSignIn = () => {
         }
     };
 
-    /*──3. Google Sign In────────────────────────────*/
+    /*──3. Sign Up───────────────────────────────────*/
+    const handleSignUp = async (data: SignUpFormValues) => {
+        try {
+            setIsLoading(true);
+
+            console.log(data);
+
+            /**
+             * TODO:
+             * Firebase Authentication
+             * Firebase Storage (Avatar Upload)
+             * Save user profile
+             */
+
+            await new Promise((resolve) => setTimeout(resolve, 1000));
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    /*──4. Google Sign In────────────────────────────*/
     const handleSignInWithGoogle = async () => {
         try {
             setIsLoading(true);
@@ -44,8 +64,9 @@ const useSignIn = () => {
     return {
         isLoading,
         handleSignIn,
+        handleSignUp,
         handleSignInWithGoogle,
     };
 };
 
-export default useSignIn;
+export default useAuthentication;
