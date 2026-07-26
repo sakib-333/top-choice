@@ -5,9 +5,13 @@ import { RouterProvider } from "react-router-dom";
 
 import { router } from "./app/router";
 import { AuthProvider } from "./context/AuthContext";
+import { ConvexProvider } from "convex/react";
+import { convex } from "./lib/convex";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
-    <AuthProvider>
-        <RouterProvider router={router} />
-    </AuthProvider>
+    <ConvexProvider client={convex}>
+        <AuthProvider>
+            <RouterProvider router={router} />
+        </AuthProvider>
+    </ConvexProvider>
 );
