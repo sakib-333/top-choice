@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import { useParams } from 'react-router-dom';
 
-import { product } from '@/modules/home/data/product';
+import useProducts from '@/modules/home/hooks/useProducts';
 
 import AppBreadcrumb from '../components/AppBreadcrumb';
 import BuyNowModal from '../components/BuyNowModal';
@@ -15,11 +16,26 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
+import type { Id } from '../../../../convex/_generated/dataModel';
 
 const ProductDetailsPage = () => {
+  const { productId } = useParams();
+  const { product, loading } = useProducts(productId as Id<"products"> | undefined);
   const [selectedImage, setSelectedImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [isBuyNowOpen, setIsBuyNowOpen] = useState(false);
+
+  if (loading) {
+    return <div>Loading product...</div>;
+  }
+
+  if (!product) {
+    return <div>Product not found.</div>;
+  }
+
+  const stock = Number(product.stock);
+  const selectedProductImage = product.images[selectedImage] ?? product.images[0] ?? '';
+  const categoryName = product.category?.name ?? "Uncategorized";
 
 
   /*──1. Quantity Handler────────────────────────────────────*/
@@ -28,7 +44,7 @@ const ProductDetailsPage = () => {
   };
 
   const increaseQuantity = () => {
-    setQuantity((prev) => Math.min(product.stock, prev + 1));
+    setQuantity((prev) => Math.min(stock, prev + 1));
   };
 
   return (
@@ -40,7 +56,7 @@ const ProductDetailsPage = () => {
           items={[
             { label: 'Home', path: '/' },
             { label: 'Products' },
-            { label: product.categoryId },
+            { label: categoryName },
             { label: product.name },
           ]}
         />
@@ -56,7 +72,7 @@ const ProductDetailsPage = () => {
               <div className="space-y-4">
                 <div className="overflow-hidden rounded-2xl border border-border/70 bg-muted/40">
                   <img
-                    src={product.images[selectedImage]}
+                    src={selectedProductImage}
                     alt={product.name}
                     className="aspect-4/3 w-full object-fit"
                   />
@@ -90,7 +106,7 @@ const ProductDetailsPage = () => {
 
                   {/*── Category──────────────────────────────*/}
                   <Badge className="w-fit">
-                    {product.categoryId}
+                    {categoryName}
                   </Badge>
 
                   {/*── Product Name──────────────────────────*/}
@@ -125,7 +141,7 @@ const ProductDetailsPage = () => {
                         variant="ghost"
                         size="icon"
                         onClick={increaseQuantity}
-                        disabled={quantity === product.stock}
+                        disabled={quantity === stock}
                         className="h-9 w-9 rounded-none"
                       >
                         +
@@ -133,7 +149,7 @@ const ProductDetailsPage = () => {
                     </div>
 
                     <span className="text-xs text-muted-foreground">
-                      {product.stock} available
+                      {stock} available
                     </span>
                   </div>
 
@@ -148,13 +164,13 @@ const ProductDetailsPage = () => {
                     </p>
 
                     <p
-                      className={`mt-3 text-sm font-medium ${product.stock > 0
+                      className={`mt-3 text-sm font-medium ${stock > 0
                         ? 'text-primary'
                         : 'text-destructive'
                         }`}
                     >
-                      {product.stock > 0
-                        ? `In Stock (${product.stock} available)`
+                      {stock > 0
+                        ? `In Stock (${stock} available)`
                         : 'Out of Stock'}
                     </p>
                   </div>

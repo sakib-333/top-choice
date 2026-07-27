@@ -3,24 +3,17 @@ import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-
-type Product = {
-    id: string;
-    name: string;
-    price: number;
-    categoryId: string;
-    images: string[];
-};
+import type { ProductWithCategory } from '../hooks/useProducts';
 
 type Props = {
-    product: Product;
+    product: ProductWithCategory;
 };
 
 export function ProductCard({ product }: Props) {
     return (
         <Card className="overflow-hidden py-0 transition-shadow hover:shadow-md">
             {/*──1. Product Image──────────────────────────────────*/}
-            <Link to={`/products/${product.id}`}>
+            <Link to={`/products/${product._id}`}>
                 <img
                     src={product.images[0]}
                     alt={product.name}
@@ -34,10 +27,10 @@ export function ProductCard({ product }: Props) {
                     variant="default"
                     className="w-fit text-xs"
                 >
-                    {product.categoryId}
+                    {product.category?.name ?? "Uncategorized"}
                 </Badge>
 
-                <Link to={`/products/${product.id}`}>
+                <Link to={`/products/${product._id}`}>
                     <h3 className="line-clamp-1 text-sm font-medium leading-5 hover:text-primary">
                         {product.name}
                     </h3>
@@ -52,7 +45,7 @@ export function ProductCard({ product }: Props) {
                     size="sm"
                     className="h-8 w-full"
                 >
-                    <Link to={`/products/${product.id}`}>
+                    <Link to={`/products/${product._id}`}>
                         View Details
                     </Link>
                 </Button>

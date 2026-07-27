@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import type { Doc } from '../../../../convex/_generated/dataModel';
 
 type BuyNowFormValues = {
   fullName: string;
@@ -23,12 +24,7 @@ type BuyNowFormValues = {
 interface BuyNowModalProps {
   isOpen: boolean;
   onClose: () => void;
-  product: {
-    id: string;
-    name: string;
-    price: number;
-    images: string[];
-  };
+  product: Doc<"products">;
   quantity: number;
 }
 
@@ -54,7 +50,7 @@ export default function BuyNowModal({ isOpen, onClose, product, quantity }: BuyN
     console.log('── ORDER SUBMITTED ──', {
       ...values,
       product: {
-        id: product.id,
+        id: product._id,
         name: product.name,
         price: product.price,
       },
