@@ -8,6 +8,8 @@ import {
     handleSignInWithGoogle as signInWithGoogle,
     handleSignUpWithEmailAndPassword,
 } from "../services/auth.service";
+import { useMutation } from "convex/react";
+import { api } from "../../../../convex/_generated/api";
 
 const getAuthErrorMessage = (error: unknown) => {
     if (error instanceof FirebaseError) {
@@ -21,6 +23,7 @@ const useAuthentication = () => {
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const navigate = useNavigate();
+    const ensureUser = useMutation(api.users.mutations.ensureUser);
 
     const handleSignIn = async (data: SignInFormValues) => {
         try {
@@ -43,7 +46,15 @@ const useAuthentication = () => {
             setIsLoading(true);
             setError(null);
 
-            await handleSignUpWithEmailAndPassword(data.email, data.password);
+            const userCredential = await handleSignUpWithEmailAndPassword(data.email, data.password);
+            await ensureUser({
+                avatar: data.avatar,
+                firebaseUid: userCredential.user.uid,
+                firstName: data.firstName,
+                lastName: data.lastName,
+                email: data.email,
+                phone: data.phone,
+            });
             navigate("/");
         } catch (error) {
             const message = getAuthErrorMessage(error);
@@ -59,7 +70,15 @@ const useAuthentication = () => {
             setIsLoading(true);
             setError(null);
 
-            await signInWithGoogle();
+            const userCredential = await signInWithGoogle();
+             await ensureUser({
+                avatar: userCredential.user.photoURL || "",
+                firstName: userCredential.user.displayName?.split(" ")[0] || "",
+                lastName: userCredential.user.displayName?.split(" ")[1] || "",
+                email: userCredential.user.email || "",
+                phone: userCredential.user.phoneNumber || "",
+                firebaseUid: userCredential.user.uid,
+            });
             navigate("/");
         } catch (error) {
             const message = getAuthErrorMessage(error);

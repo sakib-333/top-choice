@@ -32,7 +32,7 @@ const SignUpPage = () => {
     formState: { errors },
   } = useForm<SignUpFormValues>({
     defaultValues: {
-      avatar: null,
+      avatar: '',
       firstName: '',
       lastName: '',
       email: '',
@@ -64,7 +64,7 @@ const SignUpPage = () => {
       setValue('avatar', imageUrl);
       setAvatarPreview(imageUrl);
     } else {
-      setValue('avatar', null);
+      setValue('avatar', '');
       setAvatarPreview('');
     }
   };

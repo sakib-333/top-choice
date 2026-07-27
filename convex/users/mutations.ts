@@ -3,32 +3,52 @@
 import { v } from "convex/values";
 import { mutation } from "../_generated/server";
 
-/*──1. Create User────────────────────────────*/
-
-export const createUser = mutation({
+/*──1. Ensure User Exists────────────────────────────*/
+export const ensureUser = mutation({
     args: {
         firebaseUid: v.string(),
 
         firstName: v.string(),
-
         lastName: v.string(),
 
         email: v.string(),
-
-        phone: v.string(),
-        
+        phone: v.optional(v.string()),
         avatar: v.string(),
     },
-    
+
     handler: async (ctx, args) => {
+        const existingUser = await ctx.db
+            .query("users")
+            .withIndex("by_firebaseUid", (q) =>
+                q.eq("firebaseUid", args.firebaseUid),
+            )
+            .unique();
+
         const now = Date.now();
-        
-        return await ctx.db.insert("users", {
-            ...args,
+
+        // User already exists
+        if (existingUser) {
+            return existingUser;
+        }
+
+        // User does not exist, so create them
+        const userId = await ctx.db.insert("users", {
+            firebaseUid: args.firebaseUid,
+
+            firstName: args.firstName,
+            lastName: args.lastName,
+
+            email: args.email,
+            phone: args.phone,
+            avatar: args.avatar,
+
             userType: "general",
+
             createdAt: now,
             updatedAt: now,
         });
+
+        return await ctx.db.get(userId);
     },
 });
 
@@ -38,7 +58,8 @@ export const updateUser = mutation({
     args: {
         userId: v.id("users"),
 
-        name: v.optional(v.string()),
+        firstName: v.optional(v.string()),
+        lastName: v.optional(v.string()),
 
         email: v.optional(v.string()),
 
