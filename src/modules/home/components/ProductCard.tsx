@@ -41,14 +41,14 @@ export function ProductCard({ product }: Props) {
                 </p>
 
                 {/*──3. Action────────────────────────────────────────*/}
-                <Button
-                    size="sm"
-                    className="h-8 w-full"
-                >
-                    <Link to={`/products/${product._id}`}>
+                <Link to={`/products/${product._id}`}>
+                    <Button
+                        size="sm"
+                        className="h-8 w-full"
+                    >
                         View Details
-                    </Link>
-                </Button>
+                    </Button>
+                </Link>
             </CardContent>
         </Card>
     );

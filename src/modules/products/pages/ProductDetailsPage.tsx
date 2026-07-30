@@ -18,6 +18,7 @@ import {
 import { Separator } from '@/components/ui/separator';
 import type { Id } from '../../../../convex/_generated/dataModel';
 
+
 const ProductDetailsPage = () => {
   const { productId } = useParams();
   const { product, loading } = useProducts(productId as Id<"products"> | undefined);

@@ -1,14 +1,6 @@
-import { Fragment } from 'react';
-import { Link } from 'react-router-dom';
-
-import {
-    Breadcrumb,
-    BreadcrumbItem,
-    BreadcrumbLink,
-    BreadcrumbList,
-    BreadcrumbPage,
-    BreadcrumbSeparator,
-} from '@/components/ui/breadcrumb';
+import { Fragment } from "react";
+import { Link } from "react-router-dom";
+import { ChevronRight } from "lucide-react";
 
 export type AppBreadcrumbItem = {
     label: string;
@@ -23,36 +15,45 @@ export default function AppBreadcrumb({
     items,
 }: AppBreadcrumbProps) {
     return (
-        <Breadcrumb>
-            <BreadcrumbList>
-                {/*──1. Breadcrumb Items────────────────────────────────*/}
+        <nav aria-label="Breadcrumb">
+            <ol className="flex flex-wrap items-center gap-2 text-sm">
                 {items.map((item, index) => {
                     const isLast = index === items.length - 1;
-                    const isClickable = Boolean(item.path);
 
                     return (
                         <Fragment key={`${item.label}-${index}`}>
-                            <BreadcrumbItem>
-                                {/*──1.1 Link────────────────────────────────────*/}
-                                {isClickable ? (
-                                    <BreadcrumbLink>
-                                        <Link to={item.path!}>
-                                            {item.label}
-                                        </Link>
-                                    </BreadcrumbLink>
-                                ) : (
-                                    <BreadcrumbPage className={`text-muted-foreground cursor-default ${isLast && 'text-primary'}`}>
+                            <li className="flex items-center">
+                                {item.path && !isLast ? (
+                                    <Link
+                                        to={item.path}
+                                        className="text-muted-foreground transition-colors hover:text-primary"
+                                    >
                                         {item.label}
-                                    </BreadcrumbPage>
+                                    </Link>
+                                ) : (
+                                    <span
+                                        className={
+                                            isLast
+                                                ? "font-medium text-primary"
+                                                : "text-muted-foreground"
+                                        }
+                                        aria-current={isLast ? "page" : undefined}
+                                    >
+                                        {item.label}
+                                    </span>
                                 )}
-                            </BreadcrumbItem>
+                            </li>
 
-                            {/*──1.2 Separator──────────────────────────────*/}
-                            {!isLast && <BreadcrumbSeparator />}
+                            {!isLast && (
+                                <ChevronRight
+                                    className="size-4 text-muted-foreground"
+                                    strokeWidth={1.8}
+                                />
+                            )}
                         </Fragment>
                     );
                 })}
-            </BreadcrumbList>
-        </Breadcrumb>
+            </ol>
+        </nav>
     );
 }
