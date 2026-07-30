@@ -1,7 +1,7 @@
 import * as InnerImageZoomModule from "react-inner-image-zoom";
 import "react-inner-image-zoom/lib/styles.min.css";
 import { type ComponentType, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import useProducts from '@/modules/home/hooks/useProducts';
 
@@ -20,6 +20,7 @@ import {
 import { Separator } from '@/components/ui/separator';
 import type { Id } from '../../../../convex/_generated/dataModel';
 import type { InnerImageZoomProps } from 'react-inner-image-zoom';
+import { useAuth } from "@/context/AuthContext";
 
 type InnerImageZoomExports = {
   default?: unknown;
@@ -56,6 +57,8 @@ const ProductDetailsPage = () => {
   const [selectedImage, setSelectedImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [isBuyNowOpen, setIsBuyNowOpen] = useState(false);
+  const { user } = useAuth()
+  const navigation = useNavigate();
 
   if (loading) {
     return <div>Loading product...</div>;
@@ -78,6 +81,14 @@ const ProductDetailsPage = () => {
   const increaseQuantity = () => {
     setQuantity((prev) => Math.min(stock, prev + 1));
   };
+
+  const handleAddToCart = (productId: Id<"products">) => {
+    console.log("productId: ", productId);
+    
+    if (!user) {
+      navigation('/signin');
+    }
+  }
 
   return (
     <div className="bg-background">
@@ -224,6 +235,7 @@ const ProductDetailsPage = () => {
                   <Button
                     variant="secondary"
                     className="h-11"
+                    onClick={() => handleAddToCart(product._id)}
                   >
                     Add to Cart
                   </Button>
