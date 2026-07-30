@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import * as InnerImageZoomModule from "react-inner-image-zoom";
+import "react-inner-image-zoom/lib/styles.min.css";
+import { type ComponentType, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
 import useProducts from '@/modules/home/hooks/useProducts';
@@ -17,7 +19,36 @@ import {
 } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import type { Id } from '../../../../convex/_generated/dataModel';
+import type { InnerImageZoomProps } from 'react-inner-image-zoom';
 
+type InnerImageZoomExports = {
+  default?: unknown;
+  InnerImageZoom?: unknown;
+};
+
+const resolveInnerImageZoom = (
+  module: InnerImageZoomExports,
+): ComponentType<InnerImageZoomProps> => {
+  if (typeof module.default === 'function') {
+    return module.default as ComponentType<InnerImageZoomProps>;
+  }
+
+  if (module.default && typeof module.default === 'object') {
+    const nestedModule = module.default as InnerImageZoomExports;
+
+    if (typeof nestedModule.default === 'function') {
+      return nestedModule.default as ComponentType<InnerImageZoomProps>;
+    }
+
+    if (typeof nestedModule.InnerImageZoom === 'function') {
+      return nestedModule.InnerImageZoom as ComponentType<InnerImageZoomProps>;
+    }
+  }
+
+  return module.InnerImageZoom as ComponentType<InnerImageZoomProps>;
+};
+
+const InnerImageZoom = resolveInnerImageZoom(InnerImageZoomModule);
 
 const ProductDetailsPage = () => {
   const { productId } = useParams();
@@ -72,10 +103,17 @@ const ProductDetailsPage = () => {
               {/*──3.1.1 Product Gallery──────────────────────*/}
               <div className="space-y-4">
                 <div className="overflow-hidden rounded-2xl border border-border/70 bg-muted/40">
-                  <img
+                  <InnerImageZoom
                     src={selectedProductImage}
-                    alt={product.name}
-                    className="aspect-4/3 w-full object-fit"
+                    zoomSrc={selectedProductImage}
+                    zoomType="hover"
+                    zoomPreload
+                    fullscreenOnMobile
+                    hideHint
+                    imgAttributes={{
+                      className: "aspect-[4/3] w-full object-contain",
+                      alt: product.name,
+                    }}
                   />
                 </div>
 
