@@ -1,51 +1,17 @@
-import { LogOut, Menu, Search, User as UserIcon, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Menu, Search, X } from 'lucide-react';
+import { useState } from 'react';
+import { NavLink } from 'react-router-dom';
 
+import { PublicNavbarActions } from '@/components/PublicNavbarActions';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { useAuth } from '@/context/AuthContext';
-
-const navItemClass = ({ isActive }: { isActive: boolean }) =>
-    [
-        'text-sm font-medium transition-colors',
-        isActive
-            ? 'text-primary underline underline-offset-4'
-            : 'text-muted-foreground hover:text-primary',
-    ].join(' ');
 
 export function PublicNavbar() {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-    const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
-    const { user, convexUser, handleLogout } = useAuth();
-    const userMenuRef = useRef<HTMLDivElement>(null);
 
     const closeSidebar = () => {
         setIsSidebarOpen(false);
     };
-
-    const closeUserMenu = () => {
-        setIsUserMenuOpen(false);
-    };
-
-
-    // Close user menu on outside click
-    useEffect(() => {
-        if (!isUserMenuOpen) return;
-
-        const handleClickOutside = (event: MouseEvent) => {
-            if (
-                userMenuRef.current &&
-                !userMenuRef.current.contains(event.target as Node)
-            ) {
-                closeUserMenu();
-            }
-        };
-
-        document.addEventListener('mousedown', handleClickOutside);
-        return () =>
-            document.removeEventListener('mousedown', handleClickOutside);
-    }, [isUserMenuOpen]);
 
     return (
         <>
@@ -87,103 +53,7 @@ export function PublicNavbar() {
                         </div>
                     </div>
 
-                    {/* Desktop Navigation */}
-                    <nav className="hidden items-center gap-6 md:flex">
-                        <NavLink
-                            to="/"
-                            end
-                            className={navItemClass}
-                        >
-                            Home
-                        </NavLink>
-
-                        <NavLink
-                            to="/about"
-                            className={navItemClass}
-                        >
-                            About
-                        </NavLink>
-
-                        <NavLink
-                            to="/contact"
-                            className={navItemClass}
-                        >
-                            Contact
-                        </NavLink>
-                    </nav>
-
-                    {/* Sign In / User Avatar */}
-                    {user ? (
-                        <div
-                            className="relative ml-auto md:ml-0"
-                            ref={userMenuRef}
-                        >
-                            <button
-                                type="button"
-                                onClick={() =>
-                                    setIsUserMenuOpen((prev) => !prev)
-                                }
-                                className="flex items-center rounded-full ring-offset-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                                aria-label="Open user menu"
-                                aria-haspopup="true"
-                                aria-expanded={isUserMenuOpen}
-                            >
-                                <img
-                                    src={convexUser?.avatar}
-                                    alt={
-                                        convexUser
-                                            ? `${convexUser.firstName} ${convexUser.lastName}`
-                                            : 'User avatar'
-                                    }
-                                    className="h-9 w-9 rounded-full border object-cover"
-                                />
-                            </button>
-
-                            {/* Dropdown Menu */}
-                            <div
-                                className={[
-                                    'absolute right-0 mt-2 w-48 origin-top-right rounded-md border bg-background py-1 shadow-lg transition-all duration-150',
-                                    isUserMenuOpen
-                                        ? 'visible scale-100 opacity-100'
-                                        : 'invisible scale-95 opacity-0',
-                                ].join(' ')}
-                            >
-                                {convexUser && (
-                                    <div className="border-b px-4 py-2">
-                                        <p className="truncate text-sm font-medium">
-                                            {convexUser.firstName}{' '}
-                                            {convexUser.lastName}
-                                        </p>
-                                        <p className="truncate text-xs text-muted-foreground">
-                                            {convexUser.email}
-                                        </p>
-                                    </div>
-                                )}
-
-                                <Link
-                                    to="/profile"
-                                    onClick={closeUserMenu}
-                                    className="flex items-center gap-2 px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                                >
-                                    <UserIcon className="h-4 w-4" />
-                                    Profile
-                                </Link>
-
-                                <button
-                                    type="button"
-                                    onClick={handleLogout}
-                                    className="flex w-full items-center gap-2 px-4 py-2 text-left text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                                >
-                                    <LogOut className="h-4 w-4" />
-                                    Logout
-                                </button>
-                            </div>
-                        </div>
-                    ) : (
-                        <Button className="ml-auto md:ml-0">
-                            <Link to="/signin">Sign In</Link>
-                        </Button>
-                    )}
+                    <PublicNavbarActions />
                 </div>
             </header>
 
@@ -243,87 +113,11 @@ export function PublicNavbar() {
                     </div>
                 </div>
 
-                {/* Mobile Navigation */}
-                <nav className="flex flex-col gap-1 p-4">
-                    <NavLink
-                        to="/"
-                        end
-                        className={({ isActive }) =>
-                            [
-                                'rounded-md px-3 py-2.5 text-sm font-medium transition-colors',
-                                isActive
-                                    ? 'bg-primary text-primary-foreground'
-                                    : 'text-muted-foreground hover:bg-muted hover:text-foreground',
-                            ].join(' ')
-                        }
-                        onClick={closeSidebar}
-                    >
-                        Home
-                    </NavLink>
+                <div className="flex-1" />
 
-                    <NavLink
-                        to="/about"
-                        className={({ isActive }) =>
-                            [
-                                'rounded-md px-3 py-2.5 text-sm font-medium transition-colors',
-                                isActive
-                                    ? 'bg-primary text-primary-foreground'
-                                    : 'text-muted-foreground hover:bg-muted hover:text-foreground',
-                            ].join(' ')
-                        }
-                        onClick={closeSidebar}
-                    >
-                        About
-                    </NavLink>
-
-                    <NavLink
-                        to="/contact"
-                        className={({ isActive }) =>
-                            [
-                                'rounded-md px-3 py-2.5 text-sm font-medium transition-colors',
-                                isActive
-                                    ? 'bg-primary text-primary-foreground'
-                                    : 'text-muted-foreground hover:bg-muted hover:text-foreground',
-                            ].join(' ')
-                        }
-                        onClick={closeSidebar}
-                    >
-                        Contact
-                    </NavLink>
-                </nav>
-
-                {/* Sidebar Sign In / Profile & Logout */}
+                {/* Sidebar Sign In / User Actions */}
                 <div className="mt-auto border-t p-4">
-                    {user ? (
-                        <div className="flex flex-col gap-1">
-                            <Link
-                                to="/profile"
-                                onClick={closeSidebar}
-                                className="flex items-center gap-2 rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                            >
-                                <UserIcon className="h-4 w-4" />
-                                Profile
-                            </Link>
-
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    closeSidebar();
-                                    handleLogout();
-                                }}
-                                className="flex items-center gap-2 rounded-md px-3 py-2.5 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                            >
-                                <LogOut className="h-4 w-4" />
-                                Logout
-                            </button>
-                        </div>
-                    ) : (
-                        <Button className="w-full">
-                            <Link to="/signin" onClick={closeSidebar}>
-                                Sign In
-                            </Link>
-                        </Button>
-                    )}
+                    <PublicNavbarActions variant="mobile" onNavigate={closeSidebar} />
                 </div>
             </aside>
 
