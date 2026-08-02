@@ -71,7 +71,7 @@ export function PublicNavbarActions({
             <div className="flex flex-col gap-1">
                 <button
                     type="button"
-                    onClick={() => handleNavigate('/messages')}
+                    onClick={() => handleNavigate('/user/messages')}
                     className="flex items-center gap-2 rounded-md px-3 py-2.5 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 >
                     <MessageCircle className="h-4 w-4" />
@@ -89,7 +89,7 @@ export function PublicNavbarActions({
 
                 <button
                     type="button"
-                    onClick={() => handleNavigate('/profile')}
+                    onClick={() => handleNavigate('/user')}
                     className="flex items-center gap-2 rounded-md px-3 py-2.5 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 >
                     <UserIcon className="h-4 w-4" />
@@ -114,7 +114,7 @@ export function PublicNavbarActions({
                 type="button"
                 variant="ghost"
                 size="icon"
-                onClick={() => handleNavigate('/messages')}
+                onClick={() => handleNavigate('/user/messages')}
                 aria-label="Messages"
             >
                 <MessageCircle className="h-5 w-5" />
@@ -124,7 +124,7 @@ export function PublicNavbarActions({
                 type="button"
                 variant="ghost"
                 size="icon"
-                onClick={() => handleNavigate('/cart')}
+                onClick={() => handleNavigate('/user/cart')}
                 aria-label="Cart"
             >
                 <ShoppingCart className="h-5 w-5" />
@@ -155,7 +155,7 @@ export function PublicNavbarActions({
 
                     <DropdownMenuSeparator />
 
-                    <DropdownMenuItem onClick={() => handleNavigate('/profile')}>
+                    <DropdownMenuItem onClick={() => handleNavigate('/user')}>
                         <UserIcon className="h-4 w-4" />
                         Profile
                     </DropdownMenuItem>

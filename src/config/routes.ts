@@ -13,4 +13,10 @@ export const ROUTES = {
     ADMIN: "/admin",
     ADMIN_PRODUCTS: "products",
     ADMIN_USERS: "users",
+
+    /*──4. General User Routes─────────────────────────*/
+    USER: "/user",
+    MY_CART: "/user/cart",
+    MESSAGES: "/user/messages",
+    MY_ORDERS: "/user/orders",
 } as const;

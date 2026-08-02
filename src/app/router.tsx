@@ -18,6 +18,8 @@ import SignUpPage from "@/modules/auth/pages/SignUpPage";
 /*──4. Route Constants──────────────────────────*/
 import { ROUTES } from "@/config/routes";
 import ProductDetailsPage from "@/modules/products/pages/ProductDetailsPage";
+import ProfilePage from "@/modules/profile/pages/ProfilePage";
+import UserLayout from "@/layouts/UserLayout";
 
 export const router = createBrowserRouter([
     /*──1. Public Routes────────────────────────*/
@@ -77,4 +79,28 @@ export const router = createBrowserRouter([
             },
         ],
     },
+
+    /*──4. General User Routes─────────────────────────*/
+    {
+        path: ROUTES.USER,
+        element: <UserLayout />,
+        children: [
+            {
+                index: true,
+                element: <ProfilePage />,
+            },
+            {
+                path: ROUTES.MY_CART,
+                element: <h1>My Cart</h1>,
+            },
+            {
+                path: ROUTES.MESSAGES,
+                element: <h1>Messages</h1>,
+            },
+            {
+                path: ROUTES.MY_ORDERS,
+                element: <h1>My Orders</h1>,
+            }
+        ]
+    }
 ]);

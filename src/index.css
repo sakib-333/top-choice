@@ -70,10 +70,8 @@
   --muted-foreground: oklch(0.556 0 0);
 
   /* Accent #F97316 */
-  /* --accent: oklch(0.705 0.213 47.604);
-  --accent-foreground: oklch(0.985 0 0); */
-  --accent: oklch(0.97 0.03 163);
-  --accent-foreground: oklch(0.25 0.04 163);
+  --accent: oklch(0.705 0.213 47.604);
+  --accent-foreground: oklch(0.985 0 0);
 
   /* Danger #DC2626 */
   --destructive: oklch(0.577 0.245 27.325);
