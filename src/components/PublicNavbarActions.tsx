@@ -1,4 +1,4 @@
-import { LogOut, MessageCircle, ShoppingCart, User as UserIcon } from 'lucide-react';
+import { Bell, LogOut, ShoppingCart, User as UserIcon } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -74,8 +74,8 @@ export function PublicNavbarActions({
                     onClick={() => handleNavigate('/user/messages')}
                     className="flex items-center gap-2 rounded-md px-3 py-2.5 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 >
-                    <MessageCircle className="h-4 w-4" />
-                    Message
+                    <Bell className="h-4 w-4" />
+                    Bell
                 </button>
 
                 <button
@@ -117,7 +117,7 @@ export function PublicNavbarActions({
                 onClick={() => handleNavigate('/user/messages')}
                 aria-label="Messages"
             >
-                <MessageCircle className="h-5 w-5" />
+                <Bell className="h-5 w-5" />
             </Button>
 
             <Button
