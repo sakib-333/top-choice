@@ -1,4 +1,12 @@
-import { Bell, LogOut, ShoppingCart, User as UserIcon } from 'lucide-react';
+import {
+    Bell,
+    Cuboid,
+    HeartPlus,
+    LogOut,
+    Settings,
+    ShoppingCart,
+    User as UserIcon,
+} from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -11,6 +19,7 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useAuth } from '@/context/AuthContext';
+import { ROUTES } from '@/config/routes';
 import { cn } from '@/lib/utils';
 
 type PublicNavbarActionsProps = {
@@ -30,6 +39,10 @@ const getInitials = (name: string, email?: string | null) => {
     return initials || email?.[0]?.toUpperCase() || 'U';
 };
 
+const dropdownItemClassName = 'cursor-pointer hover:bg-primary focus:bg-primary data-[highlighted]:bg-primary';
+
+const logoutItemClassName = 'cursor-pointer hover:bg-accent focus:bg-accent ';
+
 export function PublicNavbarActions({
     variant = 'desktop',
     onNavigate,
@@ -37,9 +50,11 @@ export function PublicNavbarActions({
     const { user, convexUser, handleLogout } = useAuth();
     const navigate = useNavigate();
     const isMobile = variant === 'mobile';
+
     const displayName = convexUser
         ? `${convexUser.firstName} ${convexUser.lastName}`.trim()
         : user?.displayName || '';
+
     const displayEmail = convexUser?.email || user?.email || '';
     const avatarUrl = convexUser?.avatar || user?.photoURL || '';
     const fallback = getInitials(displayName, displayEmail);
@@ -59,7 +74,7 @@ export function PublicNavbarActions({
             <Button
                 type="button"
                 className={cn(isMobile && 'w-full')}
-                onClick={() => handleNavigate('/signin')}
+                onClick={() => handleNavigate(ROUTES.SIGN_IN)}
             >
                 Sign In
             </Button>
@@ -71,7 +86,7 @@ export function PublicNavbarActions({
             <div className="flex flex-col gap-1">
                 <button
                     type="button"
-                    onClick={() => handleNavigate('/user/messages')}
+                    onClick={() => handleNavigate(ROUTES.MESSAGES)}
                     className="flex items-center gap-2 rounded-md px-3 py-2.5 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 >
                     <Bell className="h-4 w-4" />
@@ -80,7 +95,7 @@ export function PublicNavbarActions({
 
                 <button
                     type="button"
-                    onClick={() => handleNavigate('/cart')}
+                    onClick={() => handleNavigate(ROUTES.MY_CART)}
                     className="flex items-center gap-2 rounded-md px-3 py-2.5 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 >
                     <ShoppingCart className="h-4 w-4" />
@@ -89,7 +104,7 @@ export function PublicNavbarActions({
 
                 <button
                     type="button"
-                    onClick={() => handleNavigate('/user')}
+                    onClick={() => handleNavigate(ROUTES.PROFILE)}
                     className="flex items-center gap-2 rounded-md px-3 py-2.5 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 >
                     <UserIcon className="h-4 w-4" />
@@ -99,7 +114,7 @@ export function PublicNavbarActions({
                 <button
                     type="button"
                     onClick={handleLogoutClick}
-                    className="flex items-center gap-2 rounded-md px-3 py-2.5 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                    className="flex items-center gap-2 rounded-md px-3 py-2.5 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
                 >
                     <LogOut className="h-4 w-4" />
                     Logout
@@ -112,9 +127,9 @@ export function PublicNavbarActions({
         <div className="ml-auto flex items-center gap-1 md:ml-0">
             <Button
                 type="button"
-                variant="ghost"
+                variant="link"
                 size="icon"
-                onClick={() => handleNavigate('/user/messages')}
+                onClick={() => handleNavigate(ROUTES.MESSAGES)}
                 aria-label="Messages"
             >
                 <Bell className="h-5 w-5" />
@@ -122,9 +137,9 @@ export function PublicNavbarActions({
 
             <Button
                 type="button"
-                variant="ghost"
+                variant="link"
                 size="icon"
-                onClick={() => handleNavigate('/user/cart')}
+                onClick={() => handleNavigate(ROUTES.MY_CART)}
                 aria-label="Cart"
             >
                 <ShoppingCart className="h-5 w-5" />
@@ -136,16 +151,20 @@ export function PublicNavbarActions({
                     aria-label="Open profile menu"
                 >
                     <Avatar className="h-9 w-9">
-                        <AvatarImage src={avatarUrl} alt={displayName || 'User avatar'} />
+                        <AvatarImage
+                            src={avatarUrl}
+                            alt={displayName || 'User avatar'}
+                        />
                         <AvatarFallback>{fallback}</AvatarFallback>
                     </Avatar>
                 </DropdownMenuTrigger>
 
-                <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuContent align="end" className="w-56 mt-4">
                     <div className="px-2 py-1.5">
                         <span className="block truncate text-sm font-medium text-foreground">
                             {displayName || 'Profile'}
                         </span>
+
                         {displayEmail && (
                             <span className="block truncate text-xs text-muted-foreground">
                                 {displayEmail}
@@ -155,12 +174,44 @@ export function PublicNavbarActions({
 
                     <DropdownMenuSeparator />
 
-                    <DropdownMenuItem onClick={() => handleNavigate('/user')}>
+                    <DropdownMenuItem
+                        className={dropdownItemClassName}
+                        onClick={() => handleNavigate(ROUTES.PROFILE)}
+                    >
                         <UserIcon className="h-4 w-4" />
                         Profile
                     </DropdownMenuItem>
 
-                    <DropdownMenuItem onClick={handleLogoutClick}>
+                    <DropdownMenuItem
+                        className={dropdownItemClassName}
+                        onClick={() => handleNavigate(ROUTES.MY_ORDERS)}
+                    >
+                        <Cuboid className="h-4 w-4" />
+                        My Orders
+                    </DropdownMenuItem>
+
+                    <DropdownMenuItem
+                        className={dropdownItemClassName}
+                        onClick={() => handleNavigate(ROUTES.WISHLIST)}
+                    >
+                        <HeartPlus className="h-4 w-4" />
+                        Wishlist
+                    </DropdownMenuItem>
+
+                    <DropdownMenuItem
+                        className={dropdownItemClassName}
+                        onClick={() => handleNavigate(ROUTES.SETTINGS)}
+                    >
+                        <Settings className="h-4 w-4" />
+                        Settings
+                    </DropdownMenuItem>
+
+                    <DropdownMenuSeparator />
+
+                    <DropdownMenuItem
+                        className={logoutItemClassName}
+                        onClick={handleLogoutClick}
+                    >
                         <LogOut className="h-4 w-4" />
                         Logout
                     </DropdownMenuItem>

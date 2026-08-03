@@ -86,7 +86,7 @@ export const router = createBrowserRouter([
         element: <UserLayout />,
         children: [
             {
-                index: true,
+                path: ROUTES.PROFILE,
                 element: <ProfilePage />,
             },
             {
