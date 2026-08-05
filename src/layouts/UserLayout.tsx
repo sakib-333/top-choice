@@ -103,14 +103,14 @@ const UserLayout = () => {
             <PublicNavbar />
 
             {/*──7. Main Layout──────────────────────────────────────────────*/}
-            <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-                <div className="grid min-h-[calc(100vh-9rem)] overflow-hidden rounded-xl border bg-background lg:grid-cols-[280px_minmax(0,1fr)]">
+            <main className="mx-auto container px-2">
+                <div className="grid min-h-[calc(100vh-4rem)] overflow-hidden border-l bg-background lg:grid-cols-[280px_minmax(0,1fr)]">
 
                     {/*──8. Sidebar──────────────────────────────────────────*/}
                     <aside className="flex flex-col border-r">
 
                         {/*──8.1 User Info──────────────────────────────────*/}
-                        <div className="border-b p-6">
+                        <div className="border-b p-4">
                             <div className="flex items-center gap-4">
                                 <Avatar className="size-14 border">
                                     <AvatarImage
@@ -123,9 +123,9 @@ const UserLayout = () => {
                                 </Avatar>
 
                                 <div className="min-w-0">
-                                    <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                                    {/* <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                                         Welcome Back
-                                    </p>
+                                    </p> */}
 
                                     <p className="truncate text-base font-semibold">
                                         {displayName}

@@ -17,7 +17,7 @@ export function PublicNavbar() {
         <>
             {/* Fixed Navbar */}
             <header className="fixed top-0 right-0 left-0 z-50 border-b bg-background/95 backdrop-blur">
-                <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4">
+                <div className="mx-auto flex h-16 container items-center gap-4 px-2">
                     {/* Mobile Hamburger */}
                     <Button
                         type="button"
