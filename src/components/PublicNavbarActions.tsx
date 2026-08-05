@@ -1,9 +1,6 @@
 import {
     Bell,
-    Cuboid,
-    HeartPlus,
     LogOut,
-    Settings,
     ShoppingCart,
     User as UserIcon,
 } from 'lucide-react';
@@ -86,33 +83,6 @@ export function PublicNavbarActions({
             <div className="flex flex-col gap-1">
                 <button
                     type="button"
-                    onClick={() => handleNavigate(ROUTES.MESSAGES)}
-                    className="flex items-center gap-2 rounded-md px-3 py-2.5 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                >
-                    <Bell className="h-4 w-4" />
-                    Bell
-                </button>
-
-                <button
-                    type="button"
-                    onClick={() => handleNavigate(ROUTES.MY_CART)}
-                    className="flex items-center gap-2 rounded-md px-3 py-2.5 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                >
-                    <ShoppingCart className="h-4 w-4" />
-                    Cart
-                </button>
-
-                <button
-                    type="button"
-                    onClick={() => handleNavigate(ROUTES.PROFILE)}
-                    className="flex items-center gap-2 rounded-md px-3 py-2.5 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                >
-                    <UserIcon className="h-4 w-4" />
-                    Profile
-                </button>
-
-                <button
-                    type="button"
                     onClick={handleLogoutClick}
                     className="flex items-center gap-2 rounded-md px-3 py-2.5 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
                 >
@@ -176,34 +146,10 @@ export function PublicNavbarActions({
 
                     <DropdownMenuItem
                         className={dropdownItemClassName}
-                        onClick={() => handleNavigate(ROUTES.PROFILE)}
+                        onClick={() => handleNavigate(ROUTES.USER)}
                     >
                         <UserIcon className="h-4 w-4" />
-                        Profile
-                    </DropdownMenuItem>
-
-                    <DropdownMenuItem
-                        className={dropdownItemClassName}
-                        onClick={() => handleNavigate(ROUTES.MY_ORDERS)}
-                    >
-                        <Cuboid className="h-4 w-4" />
-                        My Orders
-                    </DropdownMenuItem>
-
-                    <DropdownMenuItem
-                        className={dropdownItemClassName}
-                        onClick={() => handleNavigate(ROUTES.WISHLIST)}
-                    >
-                        <HeartPlus className="h-4 w-4" />
-                        Wishlist
-                    </DropdownMenuItem>
-
-                    <DropdownMenuItem
-                        className={dropdownItemClassName}
-                        onClick={() => handleNavigate(ROUTES.SETTINGS)}
-                    >
-                        <Settings className="h-4 w-4" />
-                        Settings
+                        Dashboard
                     </DropdownMenuItem>
 
                     <DropdownMenuSeparator />
