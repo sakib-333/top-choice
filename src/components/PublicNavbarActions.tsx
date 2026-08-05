@@ -146,7 +146,7 @@ export function PublicNavbarActions({
 
                     <DropdownMenuItem
                         className={dropdownItemClassName}
-                        onClick={() => handleNavigate(ROUTES.USER)}
+                        onClick={() => handleNavigate(ROUTES.DASHBOARD)}
                     >
                         <UserIcon className="h-4 w-4" />
                         Dashboard

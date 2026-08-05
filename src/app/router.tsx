@@ -86,6 +86,11 @@ export const router = createBrowserRouter([
         element: <UserLayout />,
         children: [
             {
+                index: true,
+                path: ROUTES.DASHBOARD,
+                element: <h1>Dashboard</h1>,
+            },
+            {
                 path: ROUTES.PROFILE,
                 element: <ProfilePage />,
             },
@@ -100,6 +105,13 @@ export const router = createBrowserRouter([
             {
                 path: ROUTES.MY_ORDERS,
                 element: <h1>My Orders</h1>,
+            },
+            {
+                path: ROUTES.WISHLIST,
+                element: <h1>Wishlist</h1>,
+            },
+            {   path: ROUTES.SETTINGS,
+                element: <h1>Settings</h1>,
             }
         ]
     }
