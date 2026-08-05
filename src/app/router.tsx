@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, Navigate } from "react-router-dom";
 
 /*──1. Layouts──────────────────────────────────*/
 import PublicLayout from "@/layouts/PublicLayout";
@@ -18,6 +18,9 @@ import SignUpPage from "@/modules/auth/pages/SignUpPage";
 /*──4. Route Constants──────────────────────────*/
 import { ROUTES } from "@/config/routes";
 import ProductDetailsPage from "@/modules/products/pages/ProductDetailsPage";
+import ProfilePage from "@/modules/profile/pages/ProfilePage";
+import UserLayout from "@/layouts/UserLayout";
+import ProtectedUserRoute from "@/components/auth/ProtectedUserRoute";
 
 export const router = createBrowserRouter([
     /*──1. Public Routes────────────────────────*/
@@ -77,4 +80,48 @@ export const router = createBrowserRouter([
             },
         ],
     },
+
+    /*──4. General User Routes─────────────────────────*/
+    {
+        path: ROUTES.USER,
+        element: (
+            <ProtectedUserRoute>
+                <UserLayout />
+            </ProtectedUserRoute>
+        ),
+        children: [
+            {
+                index: true,
+                element: <Navigate to={ROUTES.DASHBOARD} replace />,
+            },
+            {
+                path: ROUTES.DASHBOARD,
+                element: <h1>Dashboard</h1>,
+            },
+            {
+                path: ROUTES.PROFILE,
+                element: <ProfilePage />,
+            },
+            {
+                path: ROUTES.MY_CART,
+                element: <h1>My Cart</h1>,
+            },
+            {
+                path: ROUTES.MESSAGES,
+                element: <h1>Messages</h1>,
+            },
+            {
+                path: ROUTES.MY_ORDERS,
+                element: <h1>My Orders</h1>,
+            },
+            {
+                path: ROUTES.WISHLIST,
+                element: <h1>Wishlist</h1>,
+            },
+            {
+                path: ROUTES.SETTINGS,
+                element: <h1>Settings</h1>,
+            }
+        ]
+    }
 ]);

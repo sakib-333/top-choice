@@ -5,14 +5,19 @@ import {
     signOut,
 } from "firebase/auth";
 import type { User } from "firebase/auth";
+import { useQuery } from "convex/react";
 
 import { auth } from "@/lib/firebase";
+import { api } from "../../convex/_generated/api";
+import type { Doc } from "../../convex/_generated/dataModel";
 
 /*──1. Types────────────────────────────────────────────────────────────*/
 
 type AuthContextValue = {
     user: User | null;
+    convexUser: Doc<"users"> | null;
     isAuthLoading: boolean;
+    isConvexUserLoading: boolean;
     handleLogout: () => Promise<void>;
 };
 
@@ -29,6 +34,12 @@ const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 export const AuthProvider = ({ children }: AuthProviderProps) => {
     const [user, setUser] = useState<User | null>(null);
     const [isAuthLoading, setIsAuthLoading] = useState(true);
+    const convexUserResult = useQuery(
+        api.users.queries.getUserByFirebaseUid,
+        user?.uid ? { firebaseUid: user.uid } : "skip",
+    );
+    const convexUser = user ? convexUserResult ?? null : null;
+    const isConvexUserLoading = Boolean(user) && convexUserResult === undefined;
 
     /*──3.1 Authentication Listener────────────────────────────────────*/
 
@@ -57,10 +68,12 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     const value = useMemo(
         () => ({
             user,
+            convexUser,
             isAuthLoading,
+            isConvexUserLoading,
             handleLogout,
         }),
-        [user, isAuthLoading],
+        [user, convexUser, isAuthLoading, isConvexUserLoading],
     );
 
     return (

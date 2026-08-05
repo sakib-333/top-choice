@@ -1,17 +1,10 @@
 import { Menu, Search, X } from 'lucide-react';
 import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 
+import { PublicNavbarActions } from '@/components/PublicNavbarActions';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-
-const navItemClass = ({ isActive }: { isActive: boolean }) =>
-    [
-        'text-sm font-medium transition-colors',
-        isActive
-            ? 'text-primary underline underline-offset-4'
-            : 'text-muted-foreground hover:text-primary',
-    ].join(' ');
 
 export function PublicNavbar() {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -60,35 +53,7 @@ export function PublicNavbar() {
                         </div>
                     </div>
 
-                    {/* Desktop Navigation */}
-                    <nav className="hidden items-center gap-6 md:flex">
-                        <NavLink
-                            to="/"
-                            end
-                            className={navItemClass}
-                        >
-                            Home
-                        </NavLink>
-
-                        <NavLink
-                            to="/about"
-                            className={navItemClass}
-                        >
-                            About
-                        </NavLink>
-
-                        <NavLink
-                            to="/contact"
-                            className={navItemClass}
-                        >
-                            Contact
-                        </NavLink>
-                    </nav>
-
-                    {/* Sign In */}
-                    <Button className="ml-auto md:ml-0">
-                        <Link to="/signin">Sign In</Link>
-                    </Button>
+                    <PublicNavbarActions />
                 </div>
             </header>
 
@@ -148,62 +113,11 @@ export function PublicNavbar() {
                     </div>
                 </div>
 
-                {/* Mobile Navigation */}
-                <nav className="flex flex-col gap-1 p-4">
-                    <NavLink
-                        to="/"
-                        end
-                        className={({ isActive }) =>
-                            [
-                                'rounded-md px-3 py-2.5 text-sm font-medium transition-colors',
-                                isActive
-                                    ? 'bg-primary text-primary-foreground'
-                                    : 'text-muted-foreground hover:bg-muted hover:text-foreground',
-                            ].join(' ')
-                        }
-                        onClick={closeSidebar}
-                    >
-                        Home
-                    </NavLink>
+                <div className="flex-1" />
 
-                    <NavLink
-                        to="/about"
-                        className={({ isActive }) =>
-                            [
-                                'rounded-md px-3 py-2.5 text-sm font-medium transition-colors',
-                                isActive
-                                    ? 'bg-primary text-primary-foreground'
-                                    : 'text-muted-foreground hover:bg-muted hover:text-foreground',
-                            ].join(' ')
-                        }
-                        onClick={closeSidebar}
-                    >
-                        About
-                    </NavLink>
-
-                    <NavLink
-                        to="/contact"
-                        className={({ isActive }) =>
-                            [
-                                'rounded-md px-3 py-2.5 text-sm font-medium transition-colors',
-                                isActive
-                                    ? 'bg-primary text-primary-foreground'
-                                    : 'text-muted-foreground hover:bg-muted hover:text-foreground',
-                            ].join(' ')
-                        }
-                        onClick={closeSidebar}
-                    >
-                        Contact
-                    </NavLink>
-                </nav>
-
-                {/* Sidebar Sign In */}
+                {/* Sidebar Sign In / User Actions */}
                 <div className="mt-auto border-t p-4">
-                    <Button className="w-full">
-                        <Link to="/signin" onClick={closeSidebar}>
-                            Sign In
-                        </Link>
-                    </Button>
+                    <PublicNavbarActions variant="mobile" onNavigate={closeSidebar} />
                 </div>
             </aside>
 
