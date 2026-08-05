@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, Navigate } from "react-router-dom";
 
 /*──1. Layouts──────────────────────────────────*/
 import PublicLayout from "@/layouts/PublicLayout";
@@ -20,6 +20,7 @@ import { ROUTES } from "@/config/routes";
 import ProductDetailsPage from "@/modules/products/pages/ProductDetailsPage";
 import ProfilePage from "@/modules/profile/pages/ProfilePage";
 import UserLayout from "@/layouts/UserLayout";
+import ProtectedUserRoute from "@/components/auth/ProtectedUserRoute";
 
 export const router = createBrowserRouter([
     /*──1. Public Routes────────────────────────*/
@@ -83,10 +84,17 @@ export const router = createBrowserRouter([
     /*──4. General User Routes─────────────────────────*/
     {
         path: ROUTES.USER,
-        element: <UserLayout />,
+        element: (
+            <ProtectedUserRoute>
+                <UserLayout />
+            </ProtectedUserRoute>
+        ),
         children: [
             {
                 index: true,
+                element: <Navigate to={ROUTES.DASHBOARD} replace />,
+            },
+            {
                 path: ROUTES.DASHBOARD,
                 element: <h1>Dashboard</h1>,
             },
@@ -110,7 +118,8 @@ export const router = createBrowserRouter([
                 path: ROUTES.WISHLIST,
                 element: <h1>Wishlist</h1>,
             },
-            {   path: ROUTES.SETTINGS,
+            {
+                path: ROUTES.SETTINGS,
                 element: <h1>Settings</h1>,
             }
         ]
