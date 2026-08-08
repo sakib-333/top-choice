@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Spinner } from "@/components/ui/spinner";
+import AppBreadcrumb from "@/components/AppBreadcrumb";
 
 /*──1. Profile Page Component───────────────────────────────*/
 const ProfilePage: React.FC = () => {
@@ -77,9 +78,16 @@ const ProfilePage: React.FC = () => {
   const initials = `${convexUser.firstName?.[0] ?? ""}${convexUser.lastName?.[0] ?? ""
     }`;
 
+  const breadcrumbItems = [
+    { label: "Home", path: ROUTES.HOME },
+    { label: "Profile" },
+  ];
+
   return (
     <div className="w-full min-h-screen bg-background">
-      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 md:pt-8">
+        {/*──0. Navigation Breadcrumb──────────────────────────*/}
+        <AppBreadcrumb items={breadcrumbItems} />
         {/*──2. Profile Identity Section────────────────────────*/}
         <section className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-8 md:pb-10 border-b border-border">
           <div className="flex flex-col sm:flex-row sm:items-center gap-5 md:gap-6">

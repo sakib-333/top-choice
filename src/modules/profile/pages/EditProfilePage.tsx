@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import { useMutation } from "convex/react";
 import { useForm } from "react-hook-form";
 import {
-  ArrowLeft,
   Camera,
   Loader2,
   Save,
@@ -29,6 +28,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
+import AppBreadcrumb from "@/components/AppBreadcrumb";
 
 /*──1. Types & Interfaces─────────────────────────────────*/
 interface ProfileFormValues {
@@ -159,11 +159,17 @@ const EditProfilePage: React.FC = () => {
     }
   };
 
+  const breadcrumbItems = [
+    { label: "Home", path: ROUTES.HOME },
+    { label: "Profile", path: ROUTES.PROFILE },
+    { label: "Edit Profile" },
+  ];
+
   /*──2.6 Loading State─────────────────────────────────*/
   if (isConvexUserLoading) {
     return (
       <div className="w-full min-h-screen bg-background flex items-center justify-center">
-        <Spinner className="text-primary" />  
+        <Spinner className="text-primary" />
       </div>
     );
   }
@@ -204,18 +210,9 @@ const EditProfilePage: React.FC = () => {
     <div className="w-full min-h-screen bg-background animate-in fade-in duration-300">
       <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
         {/*──3.1 Page Header────────────────────────────────*/}
-        <header className="flex items-start gap-4 pb-8 md:pb-10 border-b border-border">
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            onClick={() => navigate(ROUTES.PROFILE)}
-            className="rounded-full shrink-0"
-            aria-label="Back to profile"
-          >
-            <ArrowLeft className="w-4 h-4" />
-          </Button>
+        <AppBreadcrumb items={breadcrumbItems} />
 
+        <header className="flex items-start gap-4 pb-8 md:pb-10 border-b border-border">
           <div className="min-w-0">
             <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
               Edit Profile
