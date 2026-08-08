@@ -92,7 +92,7 @@ const ProductDetailsPage = () => {
 
   return (
     <div className="bg-background">
-      <div className="mx-auto flex max-w-7xl flex-col gap-6">
+      <div className="mx-auto flex flex-col gap-6">
 
         {/*──2. Breadcrumb────────────────────────────────────*/}
         <AppBreadcrumb

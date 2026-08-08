@@ -1,23 +1,16 @@
-import { PublicNavbar } from "@/components/PublicNavbar";
-import { Outlet } from "react-router-dom";
+import { PublicNavbar } from "@/components/PublicNavbar"
+import { Outlet } from "react-router-dom"
 
 const UserLayout = () => {
-    return (
-        <>
-            {/* Header */}
-            <PublicNavbar />
+  return (
+    <div>
+        <PublicNavbar />
+        <div className="container mx-auto mt-4">
+            <Outlet />
+        </div>
 
-            {/* Main Content */}
-            <main className="mx-auto flex min-h-screen max-w-7xl gap-6 px-4 py-6">
-                <Outlet />
-            </main>
+    </div>
+  )
+}
 
-            {/* Footer */}
-            <footer>
-                <h1>User Footer</h1>
-            </footer>
-        </>
-    );
-};
-
-export default UserLayout;
+export default UserLayout
