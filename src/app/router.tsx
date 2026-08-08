@@ -19,6 +19,7 @@ import SignUpPage from "@/modules/auth/pages/SignUpPage";
 import { ROUTES } from "@/config/routes";
 import ProductDetailsPage from "@/modules/products/pages/ProductDetailsPage";
 import ProfilePage from "@/modules/profile/pages/ProfilePage";
+import EditProfilePage from "@/modules/profile/pages/EditProfilePage";
 import UserLayout from "@/layouts/UserLayout";
 import ProtectedUserRoute from "@/components/auth/ProtectedUserRoute";
 
@@ -93,6 +94,10 @@ export const router = createBrowserRouter([
             {
                 path: ROUTES.PROFILE,
                 element: <ProfilePage />,
+            },
+            {
+                path: ROUTES.EDIT_PROFILE,
+                element: <EditProfilePage />,
             },
             {
                 path: ROUTES.MY_ORDERS,
