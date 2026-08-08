@@ -16,11 +16,8 @@ export const ROUTES = {
 
     /*──4. General User Routes─────────────────────────*/
     USER            : "/user",
-    DASHBOARD       : "/user/dashboard",
     PROFILE         : "/user/profile",
-    MY_CART         : "/user/cart",
-    MESSAGES        : "/user/messages",
-    MY_ORDERS       : "/user/orders",
+    MY_ORDERS       : "/user/my-orders",
     WISHLIST        : "/user/wishlist",
     SETTINGS        : "/user/settings",
 } as const;

@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate } from "react-router-dom";
+import { createBrowserRouter } from "react-router-dom";
 
 /*──1. Layouts──────────────────────────────────*/
 import PublicLayout from "@/layouts/PublicLayout";
@@ -91,24 +91,8 @@ export const router = createBrowserRouter([
         ),
         children: [
             {
-                index: true,
-                element: <Navigate to={ROUTES.DASHBOARD} replace />,
-            },
-            {
-                path: ROUTES.DASHBOARD,
-                element: <h1>Dashboard</h1>,
-            },
-            {
                 path: ROUTES.PROFILE,
                 element: <ProfilePage />,
-            },
-            {
-                path: ROUTES.MY_CART,
-                element: <h1>My Cart</h1>,
-            },
-            {
-                path: ROUTES.MESSAGES,
-                element: <h1>Messages</h1>,
             },
             {
                 path: ROUTES.MY_ORDERS,
