@@ -1,5 +1,3 @@
-// convex/schema.ts
-
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 
@@ -13,7 +11,7 @@ export default defineSchema({
         phone: v.optional(v.string()),
         userType: v.optional(v.union(v.literal("general"), v.literal("admin"))),
         dateOfBirth: v.optional(v.string()),
-        gender: v.optional(v.union(v.literal("male"), v.literal("female"), v.literal("other"))),    
+        gender: v.optional(v.union(v.literal("male"), v.literal("female"), v.literal("other"))),
         avatar: v.string(),
         createdAt: v.float64(),
         updatedAt: v.float64(),
@@ -60,5 +58,17 @@ export default defineSchema({
         updatedAt: v.float64(),
     })
         .index("by_category", ["categoryId"])
-        .index("by_status", ["status"])
+        .index("by_status", ["status"]),
+
+    /*──Carts────────────────────────────────────────*/
+    carts: defineTable({
+        userId: v.id("users"),
+        productId: v.id("products"),
+        quantity: v.int64(),
+        createdAt: v.float64(),
+        updatedAt: v.float64(),
+    })
+        .index("by_userId", ["userId"])
+        .index("by_productId", ["productId"])
+        .index("by_userId_productId", ["userId", "productId"]),
 });
