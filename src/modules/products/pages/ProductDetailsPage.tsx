@@ -21,6 +21,7 @@ import { Separator } from '@/components/ui/separator';
 import type { Id } from '../../../../convex/_generated/dataModel';
 import type { InnerImageZoomProps } from 'react-inner-image-zoom';
 import { useRequireAuth } from "@/hooks/useRequireAuth";
+import { Spinner } from "@/components/ui/spinner";
 
 type InnerImageZoomExports = {
   default?: unknown;
@@ -60,7 +61,11 @@ const ProductDetailsPage = () => {
   const requireAuth = useRequireAuth();
 
   if (loading) {
-    return <div>Loading product...</div>;
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <Spinner className="text-primary" />
+      </div>
+    )
   }
 
   if (!product) {
@@ -125,21 +130,21 @@ const ProductDetailsPage = () => {
                   />
                 </div>
 
-                <div className="grid grid-cols-3 gap-3">
+                <div className="flex flex-wrap gap-2">
                   {product.images.map((image, index) => (
                     <button
                       key={`${image}-${index}`}
                       type="button"
                       onClick={() => setSelectedImage(index)}
-                      className={`overflow-hidden rounded-xl border transition-all ${selectedImage === index
-                        ? 'border-primary ring-2 ring-primary/20'
-                        : 'border-border/70 hover:border-primary/50'
+                      className={`h-16 w-16 overflow-hidden rounded-lg border transition-all ${selectedImage === index
+                          ? "border-primary ring-2 ring-primary/20"
+                          : "border-border/70 hover:border-primary/50"
                         }`}
                     >
                       <img
                         src={image}
                         alt={`${product.name} ${index + 1}`}
-                        className="aspect-square w-full object-cover"
+                        className="h-full w-full object-cover"
                       />
                     </button>
                   ))}
