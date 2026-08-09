@@ -1,7 +1,7 @@
 import * as InnerImageZoomModule from "react-inner-image-zoom";
 import "react-inner-image-zoom/lib/styles.min.css";
 import { type ComponentType, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 
 import useProducts from '@/modules/home/hooks/useProducts';
 
@@ -20,7 +20,7 @@ import {
 import { Separator } from '@/components/ui/separator';
 import type { Id } from '../../../../convex/_generated/dataModel';
 import type { InnerImageZoomProps } from 'react-inner-image-zoom';
-import { useAuth } from "@/context/AuthContext";
+import { useRequireAuth } from "@/hooks/useRequireAuth";
 
 type InnerImageZoomExports = {
   default?: unknown;
@@ -57,8 +57,7 @@ const ProductDetailsPage = () => {
   const [selectedImage, setSelectedImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [isBuyNowOpen, setIsBuyNowOpen] = useState(false);
-  const { user } = useAuth()
-  const navigation = useNavigate();
+  const requireAuth = useRequireAuth();
 
   if (loading) {
     return <div>Loading product...</div>;
@@ -82,12 +81,10 @@ const ProductDetailsPage = () => {
     setQuantity((prev) => Math.min(stock, prev + 1));
   };
 
-  const handleAddToCart = (productId: Id<"products">) => {
-    console.log("productId: ", productId);
-    
-    if (!user) {
-      navigation('/signin');
-    }
+  const handleAddToCart = async (productId: Id<"products">) => {
+    await requireAuth(async () => {
+      console.log("productId: ", productId);
+    })
   }
 
   return (

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FirebaseError } from "firebase/app";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import type { SignInFormValues, SignUpFormValues } from "../types/auth.types";
 import {
@@ -10,6 +10,10 @@ import {
 } from "../services/auth.service";
 import { useMutation } from "convex/react";
 import { api } from "../../../../convex/_generated/api";
+
+type AuthLocationState = {
+    redirectTo?: string;
+};
 
 const getAuthErrorMessage = (error: unknown) => {
     if (error instanceof FirebaseError) {
@@ -24,6 +28,10 @@ const useAuthentication = () => {
     const [error, setError] = useState<string | null>(null);
     const navigate = useNavigate();
     const ensureUser = useMutation(api.users.mutations.ensureUser);
+    const location = useLocation();
+
+    const redirectTo =
+        (location.state as AuthLocationState | null)?.redirectTo ?? "/";
 
     const handleSignIn = async (data: SignInFormValues) => {
         try {
@@ -31,7 +39,7 @@ const useAuthentication = () => {
             setError(null);
 
             await handleSignInWithEmailAndPassword(data.email, data.password);
-            navigate("/");
+            navigate(redirectTo);
         } catch (error) {
             const message = getAuthErrorMessage(error);
             setError(message);
@@ -55,7 +63,7 @@ const useAuthentication = () => {
                 email: data.email,
                 phone: data.phone,
             });
-            navigate("/");
+            navigate(redirectTo);
         } catch (error) {
             const message = getAuthErrorMessage(error);
             setError(message);
@@ -71,7 +79,7 @@ const useAuthentication = () => {
             setError(null);
 
             const userCredential = await signInWithGoogle();
-             await ensureUser({
+            await ensureUser({
                 avatar: userCredential.user.photoURL || "",
                 firstName: userCredential.user.displayName?.split(" ")[0] || "",
                 lastName: userCredential.user.displayName?.split(" ")[1] || "",
@@ -79,7 +87,7 @@ const useAuthentication = () => {
                 phone: userCredential.user.phoneNumber || "",
                 firebaseUid: userCredential.user.uid,
             });
-            navigate("/");
+            navigate(redirectTo);
         } catch (error) {
             const message = getAuthErrorMessage(error);
             setError(message);
