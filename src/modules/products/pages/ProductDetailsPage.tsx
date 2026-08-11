@@ -21,7 +21,9 @@ import { Separator } from '@/components/ui/separator';
 import type { Id } from '../../../../convex/_generated/dataModel';
 import type { InnerImageZoomProps } from 'react-inner-image-zoom';
 import { useRequireAuth } from "@/hooks/useRequireAuth";
+import { useCart } from "@/hooks/useCart";
 import { Spinner } from "@/components/ui/spinner";
+import { toast } from "sonner";
 
 type InnerImageZoomExports = {
   default?: unknown;
@@ -59,6 +61,7 @@ const ProductDetailsPage = () => {
   const [quantity, setQuantity] = useState(1);
   const [isBuyNowOpen, setIsBuyNowOpen] = useState(false);
   const requireAuth = useRequireAuth();
+  const { addItemToCart, isActionLoading } = useCart();
 
   if (loading) {
     return (
@@ -88,8 +91,15 @@ const ProductDetailsPage = () => {
 
   const handleAddToCart = async (productId: Id<"products">) => {
     await requireAuth(async () => {
-      console.log("productId: ", productId);
-    })
+      try {
+        await addItemToCart(productId, quantity);
+      } catch (error) {
+        const errorMessage = error instanceof Error ? error.message : "Failed to add item to cart";
+        toast.error(errorMessage);
+        console.error("Add to cart error:", error);
+      } finally {
+      }
+    });
   }
 
   return (
@@ -238,8 +248,9 @@ const ProductDetailsPage = () => {
                     variant="secondary"
                     className="h-11"
                     onClick={() => handleAddToCart(product._id)}
+                    disabled={isActionLoading || stock === 0}
                   >
-                    Add to Cart
+                    {isActionLoading ? "Adding..." : "Add to Cart"}
                   </Button>
                 </div>
               </div>

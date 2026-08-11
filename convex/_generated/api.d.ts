@@ -8,6 +8,8 @@
  * @module
  */
 
+import type * as carts_mutations from "../carts/mutations.js";
+import type * as carts_queries from "../carts/queries.js";
 import type * as products_mutations from "../products/mutations.js";
 import type * as products_queries from "../products/queries.js";
 import type * as users_mutations from "../users/mutations.js";
@@ -20,6 +22,8 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  "carts/mutations": typeof carts_mutations;
+  "carts/queries": typeof carts_queries;
   "products/mutations": typeof products_mutations;
   "products/queries": typeof products_queries;
   "users/mutations": typeof users_mutations;

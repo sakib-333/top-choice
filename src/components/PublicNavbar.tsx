@@ -19,10 +19,12 @@ import { PublicNavbarActions } from '@/components/PublicNavbarActions';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
+import { useCart } from '@/hooks/useCart';
 
 export function PublicNavbar() {
     /*──1. State──────────────────────────────────────*/
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+    const { cartCount } = useCart();
 
     const navigate = useNavigate();
 
@@ -154,15 +156,23 @@ export function PublicNavbar() {
                         </Dialog>
 
                         {/* Cart */}
-                        <Button
-                            type="button"
-                            variant="ghost"
-                            size="icon"
-                            onClick={handleCartClick}
-                            aria-label="Open cart"
-                        >
-                            <ShoppingCart className="h-5 w-5" />
-                        </Button>
+                        <div className="relative inline-flex">
+                            <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon"
+                                onClick={handleCartClick}
+                                aria-label="Open cart"
+                            >
+                                <ShoppingCart className="h-5 w-5" />
+                            </Button>
+
+                            {cartCount > 0 && (
+                               <p className="text-primary">
+                                    {cartCount > 99 ? "99+" : cartCount}
+                               </p>
+                            )}
+                        </div>
 
                         {/* Login / Profile */}
                         <PublicNavbarActions />
