@@ -162,16 +162,17 @@ export function PublicNavbar() {
                                 variant="ghost"
                                 size="icon"
                                 onClick={handleCartClick}
-                                aria-label="Open cart"
+                                aria-label={`Open cart${cartCount > 0 ? `, ${cartCount} items` : ""}`}
+                                className="relative h-10 w-10 rounded-full text-foreground"
                             >
-                                <ShoppingCart className="h-5 w-5" />
-                            </Button>
+                                <ShoppingCart className="h-5.25 w-5.25" />
 
-                            {cartCount > 0 && (
-                               <p className="text-primary">
-                                    {cartCount > 99 ? "99+" : cartCount}
-                               </p>
-                            )}
+                                {cartCount > 0 && (
+                                    <span className="absolute -right-1 -top-1 flex h-4.75 min-w-4.75 items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-bold leading-none text-primary-foreground shadow-md ring-2 ring-background">
+                                        {cartCount > 99 ? "99+" : cartCount}
+                                    </span>
+                                )}
+                            </Button>
                         </div>
 
                         {/* Login / Profile */}
