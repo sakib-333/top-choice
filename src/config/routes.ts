@@ -49,6 +49,7 @@ export const ROUTES = {
     USER                : "/user",
     PROFILE             : "/user/profile",
     EDIT_PROFILE        : "/user/profile/edit",
+    MY_CART             : "/user/my-cart",
     MY_ORDERS           : "/user/my-orders",
     WISHLIST            : "/user/wishlist",
     SETTINGS            : "/user/settings",

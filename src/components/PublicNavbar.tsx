@@ -20,6 +20,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import { useCart } from '@/hooks/useCart';
+import { ROUTES } from '@/config/routes';
 
 export function PublicNavbar() {
     /*──1. State──────────────────────────────────────*/
@@ -50,7 +51,7 @@ export function PublicNavbar() {
     };
 
     const handleCartClick = () => {
-        navigate('/cart');
+        navigate(ROUTES.MY_CART);
     };
 
     /*──4. Navbar Content─────────────────────────────*/

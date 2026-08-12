@@ -22,6 +22,7 @@ import ProfilePage from "@/modules/profile/pages/ProfilePage";
 import EditProfilePage from "@/modules/profile/pages/EditProfilePage";
 import UserLayout from "@/layouts/UserLayout";
 import ProtectedUserRoute from "@/components/auth/ProtectedUserRoute";
+import MyCart from "@/modules/my-cart/pages";
 
 export const router = createBrowserRouter([
     /*──1. Public Routes────────────────────────*/
@@ -98,6 +99,10 @@ export const router = createBrowserRouter([
             {
                 path: ROUTES.EDIT_PROFILE,
                 element: <EditProfilePage />,
+            },
+            {
+                path: ROUTES.MY_CART,
+                element: <MyCart />,
             },
             {
                 path: ROUTES.MY_ORDERS,
