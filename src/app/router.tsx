@@ -23,6 +23,7 @@ import EditProfilePage from "@/modules/profile/pages/EditProfilePage";
 import UserLayout from "@/layouts/UserLayout";
 import ProtectedUserRoute from "@/components/auth/ProtectedUserRoute";
 import MyCartPage from "@/modules/my-cart/pages/MyCartPage";
+import WishlistPage from "@/modules/wishlist/page/WishlistPage";
 
 
 export const router = createBrowserRouter([
@@ -111,7 +112,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: ROUTES.WISHLIST,
-                element: <h1>Wishlist</h1>,
+                element: <WishlistPage />,
             },
             {
                 path: ROUTES.SETTINGS,
