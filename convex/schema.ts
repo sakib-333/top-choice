@@ -71,4 +71,16 @@ export default defineSchema({
         .index("by_userId", ["userId"])
         .index("by_productId", ["productId"])
         .index("by_userId_productId", ["userId", "productId"]),
+
+    /*──Wishlist────────────────────────────────────────*/
+    wishlist: defineTable({
+        userId: v.id("users"),
+        productId: v.id("products"),
+
+        createdAt: v.float64(),
+        updatedAt: v.float64(),
+    })
+        .index("by_userId", ["userId"])
+        .index("by_productId", ["productId"])
+        .index("by_userId_productId", ["userId", "productId"]),
 });
