@@ -14,6 +14,8 @@ import type * as products_mutations from "../products/mutations.js";
 import type * as products_queries from "../products/queries.js";
 import type * as users_mutations from "../users/mutations.js";
 import type * as users_queries from "../users/queries.js";
+import type * as wishlist_mutations from "../wishlist/mutations.js";
+import type * as wishlist_queries from "../wishlist/queries.js";
 
 import type {
   ApiFromModules,
@@ -28,6 +30,8 @@ declare const fullApi: ApiFromModules<{
   "products/queries": typeof products_queries;
   "users/mutations": typeof users_mutations;
   "users/queries": typeof users_queries;
+  "wishlist/mutations": typeof wishlist_mutations;
+  "wishlist/queries": typeof wishlist_queries;
 }>;
 
 /**
