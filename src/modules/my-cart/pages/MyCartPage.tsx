@@ -23,7 +23,7 @@ import AppBreadcrumb from "@/components/AppBreadcrumb";
 
 const formatPrice = (price: number) => `TK: ${price.toLocaleString()}`;
 
-const MyCart = () => {
+const MyCartPage = () => {
   /*──1. Cart Hook & Navigation───────────────────────*/
   const navigate = useNavigate();
   const {
@@ -506,4 +506,4 @@ const MyCart = () => {
   );
 };
 
-export default MyCart;
+export default MyCartPage;
