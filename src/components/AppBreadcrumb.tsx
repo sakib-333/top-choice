@@ -17,7 +17,10 @@ export default function AppBreadcrumb({
     items,
 }: AppBreadcrumbProps) {
     return (
-        <nav aria-label="Breadcrumb">
+        <nav
+            aria-label="Breadcrumb"
+            className="pb-4"
+        >
             <ol className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm">
                 {items.map((item, index) => {
                     const isLast = index === items.length - 1;
