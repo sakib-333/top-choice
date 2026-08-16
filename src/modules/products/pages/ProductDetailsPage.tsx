@@ -1,6 +1,7 @@
 import * as InnerImageZoomModule from "react-inner-image-zoom";
 import "react-inner-image-zoom/lib/styles.min.css";
 import { type ComponentType, useState } from 'react';
+import { Heart } from 'lucide-react';
 import { useParams } from 'react-router-dom';
 
 import useProducts from '@/modules/home/hooks/useProducts';
@@ -97,10 +98,13 @@ const ProductDetailsPage = () => {
         const errorMessage = error instanceof Error ? error.message : "Failed to add item to cart";
         toast.error(errorMessage);
         console.error("Add to cart error:", error);
-      } finally {
       }
     });
   }
+
+  const handleAddToWishlist = () => {
+    console.log("Added to wishlist.");
+  };
 
   return (
     <div className="bg-background">
@@ -239,8 +243,12 @@ const ProductDetailsPage = () => {
                 </div>
 
                 {/*── Product Actions────────────────────────*/}
-                <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                  <Button className="h-11" onClick={() => setIsBuyNowOpen(true)}>
+                <div className="mt-6 grid gap-3 sm:grid-cols-3">
+                  <Button
+                    type="button"
+                    className="h-11"
+                    onClick={() => setIsBuyNowOpen(true)}
+                  >
                     Buy Now
                   </Button>
 
@@ -251,6 +259,16 @@ const ProductDetailsPage = () => {
                     disabled={isLoading || stock === 0}
                   >
                     {isLoading ? "Adding..." : "Add to Cart"}
+                  </Button>
+
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="h-11"
+                    onClick={handleAddToWishlist}
+                  >
+                    <Heart className="h-4 w-4" />
+                    Wishlist
                   </Button>
                 </div>
               </div>
