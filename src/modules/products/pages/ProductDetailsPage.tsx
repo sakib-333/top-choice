@@ -61,7 +61,7 @@ const ProductDetailsPage = () => {
   const [quantity, setQuantity] = useState(1);
   const [isBuyNowOpen, setIsBuyNowOpen] = useState(false);
   const requireAuth = useRequireAuth();
-  const { addItemToCart, isActionLoading } = useCart();
+  const { addItemToCart, isLoading } = useCart();
 
   if (loading) {
     return (
@@ -248,9 +248,9 @@ const ProductDetailsPage = () => {
                     variant="secondary"
                     className="h-11"
                     onClick={() => handleAddToCart(product._id)}
-                    disabled={isActionLoading || stock === 0}
+                    disabled={isLoading || stock === 0}
                   >
-                    {isActionLoading ? "Adding..." : "Add to Cart"}
+                    {isLoading ? "Adding..." : "Add to Cart"}
                   </Button>
                 </div>
               </div>

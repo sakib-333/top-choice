@@ -1,6 +1,6 @@
 // src/modules/cart/hooks/useCart.ts
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useMutation, useQuery } from "convex/react";
 
 import { api } from "../../convex/_generated/api";
@@ -12,7 +12,10 @@ import { useAuth } from "@/context/AuthContext";
 export const useCart = () => {
     const { convexUser } = useAuth();
 
-    const [isActionLoading, setIsActionLoading] =
+    const [isLoading, setIsLoading] =
+        useState(false);
+
+    const [isEmpty, setIsEmpty] =
         useState(false);
 
     const cartItems = useQuery(
@@ -42,21 +45,42 @@ export const useCart = () => {
         api.carts.mutations.clearCart
     );
 
-    /*──2. Helper────────────────────────────*/
+    /*──2. Initial Cart Loading ─────────────*/
+
+    useEffect(() => {
+        if (!convexUser?._id) {
+            setIsLoading(false);
+            setIsEmpty(false);
+            return;
+        }
+
+        if (cartItems === undefined) {
+            setIsLoading(true);
+            return;
+        }
+
+        setIsLoading(false);
+        setIsEmpty(cartItems.length === 0);
+    }, [
+        convexUser?._id,
+        cartItems,
+    ]);
+
+    /*──3. Helper────────────────────────────*/
 
     const executeAction = async <T,>(
         action: () => Promise<T>
     ): Promise<T> => {
-        setIsActionLoading(true);
+        setIsLoading(true);
 
         try {
             return await action();
         } finally {
-            setIsActionLoading(false);
+            setIsLoading(false);
         }
     };
 
-    /*──3. Action Functions──────────────────*/
+    /*──4. Action Functions──────────────────*/
 
     const addItemToCart = async (
         productId: Id<"products">,
@@ -109,7 +133,7 @@ export const useCart = () => {
         );
     };
 
-    /*──4. Computed Values───────────────────*/
+    /*──5. Computed Values───────────────────*/
 
     const totalItems =
         cartItems?.reduce(
@@ -118,18 +142,10 @@ export const useCart = () => {
             0
         ) ?? 0;
 
-    const cartCount = cartItems?.length ?? 0;
+    const cartCount =
+        cartItems?.length ?? 0;
 
-    const isLoading =
-        (!!convexUser?._id &&
-            cartItems === undefined) ||
-        isActionLoading;
-
-    const isEmpty =
-        !isLoading &&
-        (cartItems?.length ?? 0) === 0;
-
-    /*──5. Return Object─────────────────────*/
+    /*──6. Return Object─────────────────────*/
 
     return {
         cartItems: cartItems ?? [],
@@ -139,8 +155,6 @@ export const useCart = () => {
         cartCount,
 
         isLoading,
-
-        isActionLoading,
 
         isEmpty,
 
