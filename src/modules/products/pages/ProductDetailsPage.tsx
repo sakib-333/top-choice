@@ -23,6 +23,7 @@ import type { Id } from '../../../../convex/_generated/dataModel';
 import type { InnerImageZoomProps } from 'react-inner-image-zoom';
 import { useRequireAuth } from "@/hooks/useRequireAuth";
 import { useCart } from "@/hooks/useCart";
+import { useWishlist } from "@/hooks/useWishlist";
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "sonner";
 
@@ -63,6 +64,11 @@ const ProductDetailsPage = () => {
   const [isBuyNowOpen, setIsBuyNowOpen] = useState(false);
   const requireAuth = useRequireAuth();
   const { addItemToCart, isLoading } = useCart();
+  const {
+    toggleWishlistItem,
+    isProductWishlisted,
+    isLoading: isWishlistLoading,
+  } = useWishlist();
 
   if (loading) {
     return (
@@ -79,6 +85,7 @@ const ProductDetailsPage = () => {
   const stock = Number(product.stock);
   const selectedProductImage = product.images[selectedImage] ?? product.images[0] ?? '';
   const categoryName = product.category?.name ?? "Uncategorized";
+  const isWishlisted = isProductWishlisted(product._id);
 
 
   /*──1. Quantity Handler────────────────────────────────────*/
@@ -102,8 +109,21 @@ const ProductDetailsPage = () => {
     });
   }
 
-  const handleAddToWishlist = () => {
-    console.log("Added to wishlist.");
+  const handleToggleWishlist = async (productId: Id<"products">) => {
+    await requireAuth(async () => {
+      try {
+        await toggleWishlistItem(productId);
+        toast.success(
+          isWishlisted
+            ? "Removed from wishlist"
+            : "Added to wishlist"
+        );
+      } catch (error) {
+        const errorMessage = error instanceof Error ? error.message : "Failed to update wishlist";
+        toast.error(errorMessage);
+        console.error("Wishlist toggle error:", error);
+      }
+    });
   };
 
   return (
@@ -263,12 +283,24 @@ const ProductDetailsPage = () => {
 
                   <Button
                     type="button"
-                    variant="outline"
+                    variant={isWishlisted ? "secondary" : "outline"}
                     className="h-11"
-                    onClick={handleAddToWishlist}
+                    onClick={() => handleToggleWishlist(product._id)}
+                    disabled={isWishlistLoading}
                   >
-                    <Heart className="h-4 w-4" />
-                    Wishlist
+                    <Heart
+                      className={`h-4 w-4 ${isWishlisted
+                          ? "fill-current text-primary"
+                          : ""
+                        }`}
+                    />
+                    {isWishlistLoading
+                      ? isWishlisted
+                        ? "Removing..."
+                        : "Adding..."
+                      : isWishlisted
+                        ? "Wishlisted"
+                        : "Wishlist"}
                   </Button>
                 </div>
               </div>
