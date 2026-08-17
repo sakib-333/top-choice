@@ -83,4 +83,59 @@ export default defineSchema({
         .index("by_userId", ["userId"])
         .index("by_productId", ["productId"])
         .index("by_userId_productId", ["userId", "productId"]),
+
+    /*──Orders────────────────────────────────────────*/
+    orders: defineTable({
+        userId: v.id("users"),
+
+        orderNumber: v.string(),
+
+        items: v.array(
+            v.object({
+                productId: v.id("products"),
+                name: v.string(),
+                price: v.float64(),
+                quantity: v.int64(),
+                image: v.optional(v.string()),
+            })
+        ),
+
+        totalAmount: v.float64(),
+
+        paymentStatus: v.union(
+            v.literal("pending"),
+            v.literal("paid"),
+            v.literal("failed"),
+            v.literal("refunded")
+        ),
+
+        orderStatus: v.union(
+            v.literal("pending"),
+            v.literal("confirmed"),
+            v.literal("processing"),
+            v.literal("shipped"),
+            v.literal("delivered"),
+            v.literal("cancelled")
+        ),
+
+        shippingAddress: v.object({
+            fullName: v.string(),
+            phone: v.string(),
+            addressLine: v.string(),
+            city: v.string(),
+            postalCode: v.optional(v.string()),
+        }),
+
+        paymentMethod: v.union(
+            v.literal("cash_on_delivery"),
+            v.literal("card"),
+            v.literal("mobile_banking")
+        ),
+
+        createdAt: v.float64(),
+        updatedAt: v.float64(),
+    })
+        .index("by_userId", ["userId"])
+        .index("by_orderNumber", ["orderNumber"])
+        .index("by_orderStatus", ["orderStatus"]),
 });
